@@ -14,7 +14,7 @@
 :root{
   --bg:#F3F1EA; --paper:#FAF8F3; --card:#FFFFFF; --ink:#1C2333; --muted:#6C7280; --line:#E0DDD3;
   --accent:#27447E; --accent-2:#32569B; --accent-soft:#E6ECF6; --on-accent:#FFFFFF;
-  --ok:#2E7D57; --cm:#16865A; --doing:#CC721C; --wait:#7253C0; --done:#9A9FA8; --miss:#D2382A; --danger:#B3261E;
+  --ok:#2E7D57; --cm:#16865A; --doing:#CC721C; --wait:#7253C0; --done:#9A9FA8; --miss:#D2382A; --danger:#B3261E; --rep:#1E7F8C;
   --r:16px; --shadow:0 1px 2px rgba(28,35,51,.06),0 6px 16px rgba(28,35,51,.06);
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
@@ -37,9 +37,10 @@ input,textarea,select{font:inherit;color:inherit}
 .icon-btn .dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--miss);border:2px solid var(--bg)}
 .body{flex:1;overflow:auto;padding:4px 12px 24px;overscroll-behavior:contain;min-height:0}
 .nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:var(--safe-b);flex:none}
-.nav button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--muted);font-weight:600;position:relative;min-width:0}
+.nav button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;position:relative;min-width:0}
 .nav button.on{color:var(--accent)}
 .nav button.on svg{stroke-width:2.3}
+.nav .nl{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
 .nav .bdg{position:absolute;top:5px;left:calc(50% + 5px);min-width:19px;height:19px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 .hint{color:var(--muted);font-size:14px;text-align:center;margin:16px 8px 0;line-height:1.45}
 .hint svg{vertical-align:-5px}
@@ -136,6 +137,7 @@ input,textarea,select{font:inherit;color:inherit}
 .bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--accent);opacity:.8}
 .bar i.dn{background:var(--done)}
 .bar i.ms{background:var(--miss)}
+.bar i.rp{background:var(--rep);opacity:.75}
 .bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--miss)}
 .wr{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px 6px 14px;border-top:1px solid var(--line);text-align:left}
 .wr:active{background:var(--bg)}
@@ -188,6 +190,43 @@ input,textarea,select{font:inherit;color:inherit}
 .ag-h b{flex:1;font-size:16px;line-height:1.25}
 .ag-h .chip{font-size:14px}
 .ag-0{padding:0 14px 14px;color:var(--muted);font-size:14px}
+/* ---------- каждый день ---------- */
+.qr.dly{box-shadow:inset 6px 0 0 var(--rep),var(--shadow)}
+.qr.dly .hd{color:var(--rep);touch-action:auto;cursor:default}
+.qr.dly.on{background:#F4F3EF;box-shadow:inset 6px 0 0 #B5D3D8}
+.qr.dly.on .qt{text-decoration:line-through;color:var(--done)}
+.qd.un{background:#E4E3DD;color:var(--ok)}
+.qm .rt{color:var(--rep);font-weight:700}
+.qm .fire{color:#C2410C;font-weight:750}
+.d7{display:inline-flex;gap:3px;margin-right:5px}
+.d7 i{width:7px;height:7px;border-radius:50%;background:#E4E1D8}
+.d7 i.dn{background:var(--ok)}
+.d7 i.ms{background:#E9B4AD}
+.d7 i.op{background:#fff;box-shadow:inset 0 0 0 1.6px var(--ok)}
+.d7 i.no{background:transparent;box-shadow:inset 0 0 0 1px #DCD9CF}
+.d-all{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;margin:4px 0 10px;border-radius:14px;background:#EAF5EF;border:1px solid #CBE6D6;color:var(--ok);font-weight:700;font-size:15px;width:100%;text-align:left}
+.seg.kind button{display:flex;align-items:center;justify-content:center;gap:5px}
+.seg.kind button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg.kind button.on[data-k=daily]{background:var(--rep);border-color:var(--rep)}
+.btn.okb{background:var(--ok);color:#fff}
+.btn.okb:active{filter:brightness(.92)}
+.d7b{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:2px 0 6px}
+.d7b button{min-height:64px;min-width:0;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted);padding:0;font-variant-numeric:tabular-nums}
+.d7b button i{width:22px;height:22px;border-radius:50%;border:2px solid #C9CCD3;display:grid;place-items:center;color:#fff;background:#fff}
+.d7b button.dn i{background:var(--ok);border-color:var(--ok)}
+.d7b button.ms i{border-color:#E3A69E}
+.d7b button.op i{border-color:var(--ok)}
+.d7b button.no{opacity:.55}
+.d7b button.td{border-color:var(--accent);color:var(--ink)}
+.ds-st{font-size:14.5px;margin:2px 2px 0;color:#454B58}
+.wr.dly .tm{color:var(--rep)}
+.wr .nm svg{vertical-align:-2px;color:var(--rep);margin-right:4px}
+.wr.dmiss .nm{color:var(--muted)}
+.wr .nm i.dm{color:var(--muted);font-weight:650}
+.blk.dly{background:#E2F1F3;border-color:#B6DADF;border-left-color:var(--rep)}
+.blk.dly.s-done{background:#EFEEE9;border-color:#DAD8D0;border-left-color:var(--done);color:var(--done)}
+.blk.dly.dmiss{background:#F1F0EC;border-color:#DDDBD3;border-left-color:#B7C6C9;color:var(--muted)}
+.blk b svg{vertical-align:-2px;margin-right:4px}
 /* ---------- шторка ---------- */
 #sheet-wrap{position:fixed;inset:0;z-index:50}
 #sheet-bg{position:absolute;inset:0;background:rgba(15,20,32,.42);animation:fade .15s}
@@ -210,19 +249,19 @@ input,textarea,select{font:inherit;color:inherit}
 .seg button.on[data-s=wait]{background:var(--wait);border-color:var(--wait);color:#fff}
 .seg button.on[data-s=done]{background:var(--ok);border-color:var(--ok);color:#fff}
 .hang{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
-.when{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 10px 10px}
-.when .chips{margin:6px 0 8px}
-.when .chip{background:#fff}
-.when .chip.on{background:var(--accent);color:#fff}
+.when,.tmx{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 10px 10px}
+.when .chips,.tmx .chips{margin:6px 0 8px}
+.when .chip,.tmx .chip{background:#fff}
+.when .chip.on,.tmx .chip.on{background:var(--accent);color:#fff}
 .w-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wf{display:block;min-width:0}
 .wf.wide{grid-column:1/3}
 .wf span{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px 2px}
 .wf input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:6px 10px;background:#fff;outline:none;font-size:16px;min-width:0}
 .wf input:focus{border-color:var(--accent)}
-.when.off .wf.tm{display:none}
-.w-n{font-size:13px;color:var(--muted);margin:8px 2px 0;min-height:17px}
-.w-n.bad{color:var(--danger);font-weight:650}
+.when.off .wf.tm,.tmx.off .wf.tm{display:none}
+.w-n,.t-n{font-size:13px;color:var(--muted);margin:8px 2px 0;min-height:17px}
+.w-n.bad,.t-n.bad{color:var(--danger);font-weight:650}
 .lk{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:2px 10px 8px}
 .lk-g{font-size:12.5px;color:var(--muted);margin:8px 2px 5px;font-weight:650}
 .lkc{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:22px;background:#fff;margin:0 6px 6px 0;max-width:100%;overflow:hidden;vertical-align:top}
@@ -267,7 +306,7 @@ input,textarea,select{font:inherit;color:inherit}
    в личный приватный репозиторий владельца (папка doska/).
    В коде нет и не должно быть ничьих задач, имён и дел. */
 const KEY = 'doska-v1', SYNC_KEY = 'doska-sync', TOKEN_KEY = 'doska-gh-token', GAME_TOKEN_KEY = 'puty-gh-token';
-const VERSION = 1, APP = 'doska', BUILD = '1.0', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
+const VERSION = 1, APP = 'doska', BUILD = '1.1', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
 const CUT = 5;   // сутки Доски идут с 5:00 до 5:00: час ночи — это ещё вчерашний вечер
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -344,11 +383,14 @@ const ICON = {
   checkS: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4 4 9-9.5"/></svg>',
   link: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   trash: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
-  grip: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'
+  grip: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
+  rep: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
+  repS: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
+  checkXS: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4 4 9-9.5"/></svg>'
 };
 
 /* ================= Данные ================= */
-function defState() { return { v: VERSION, rev: 0, tasks: [], links: [], qorder: [], settings: { repo: DEFAULT_REPO }, lastBackup: null }; }
+function defState() { return { v: VERSION, rev: 0, tasks: [], links: [], qorder: [], daily: [], settings: { repo: DEFAULT_REPO }, lastBackup: null }; }
 function fixTask(t) {
   t.id = String(t.id || uid());
   t.t = String(t.t == null ? '' : t.t).slice(0, 200);
@@ -362,6 +404,20 @@ function fixTask(t) {
     if (!isTime(t.to) || dm(t.to) <= dm(t.from)) t.to = ofMin(dm(t.from) + 60);
   } else { t.from = null; t.to = null; }
   return t;
+}
+/* задача на каждый день: done — отметки по дням ('2026-12-21': когда отметил); на доске и в цепочках её нет */
+function fixDaily(d) {
+  d.id = String(d.id || uid());
+  d.t = String(d.t == null ? '' : d.t).slice(0, 200);
+  d.cm = String(d.cm == null ? '' : d.cm).slice(0, 300);
+  d.created = +d.created || Date.now();
+  if (isTime(d.from)) { if (!isTime(d.to) || dm(d.to) <= dm(d.from)) d.to = ofMin(Math.min(dm(d.from) + 30, CUT * 60 + 1439)); }
+  else { d.from = null; d.to = null; }
+  const dn = {};
+  if (d.done && typeof d.done === 'object') for (const [k, v] of Object.entries(d.done)) if (/^\d{4}-\d\d-\d\d$/.test(k) && +v) dn[k] = +v;
+  d.done = dn;
+  delete d.st; delete d.hint;
+  return d;
 }
 /* на всякий случай: связь, которая замыкает круг, выкидывается */
 function dropCycles(st) {
@@ -384,6 +440,8 @@ function migrate(s) {
   }).map(l => ({ a: l.a, b: l.b }));
   dropCycles(st);
   st.qorder = (Array.isArray(st.qorder) ? st.qorder : []).filter((id, i, a) => ids.has(id) && a.indexOf(id) === i);
+  const dids = new Set();
+  st.daily = (Array.isArray(st.daily) ? st.daily : []).filter(d => d && typeof d === 'object').map(fixDaily).filter(d => !dids.has(d.id) && dids.add(d.id));
   if (!st.settings || typeof st.settings !== 'object') st.settings = {};
   if (!/^[\w.-]+\/[\w.-]+$/.test(st.settings.repo || '')) st.settings.repo = DEFAULT_REPO;
   st.v = VERSION;
@@ -538,6 +596,35 @@ function layout(g) {
   return { pos, w: x0 - CG + PAD, h: maxY + PAD, soloX, G };
 }
 
+/* ================= Каждый день: счёт ================= */
+const isDaily = x => !!x && x.st === undefined;
+const createdKey = d => keyOf(new Date(d.created - CUT * 3600e3));
+const dOrder = (a, b) => ((a.from ? dm(a.from) : 1e9) - (b.from ? dm(b.from) : 1e9)) || a.created - b.created;
+const dSorted = () => S.daily.slice().sort(dOrder);
+const dayDaily = k => S.daily.filter(d => d.from && k >= createdKey(d)).sort(dOrder);
+const nDays = n => n + ' ' + plural(n, 'день', 'дня', 'дней');
+/* последние 7 дней (dn — сделано, ms — пропущено, op — сегодня ещё не отмечено, no — задачи ещё не было),
+   счёт «wk из wn» (сегодняшний день считается, только когда отмечен) и серия дней подряд */
+function dStats(d) {
+  const td = todayKey(), c0 = createdKey(d), dots = [];
+  let wk = 0, wn = 0;
+  for (let i = 6; i >= 0; i--) {
+    const k = addDays(td, -i), x = k < c0 ? 'no' : d.done[k] ? 'dn' : k === td ? 'op' : 'ms';
+    if (x === 'dn') { wk++; wn++; } else if (x === 'ms') wn++;
+    dots.push(x);
+  }
+  let streak = 0, k = d.done[td] ? td : addDays(td, -1);
+  while (d.done[k] && streak < 5000) { streak++; k = addDays(k, -1); }
+  return { dots, wk, wn, streak };
+}
+function dMeta(d) {
+  const s = dStats(d), parts = [];
+  if (d.from) parts.push('<span class="rt">' + d.from + '–' + d.to + '</span>');
+  parts.push('<span class="d7">' + s.dots.filter(x => x !== 'no').map(x => '<i class="' + x + '"></i>').join('') + '</span>' + (s.wn ? s.wk + ' из ' + s.wn : 'первый день'));   // точки только за дни, когда задача уже была
+  if (s.streak >= 2) parts.push('<span class="fire">🔥 ' + s.streak + '</span>');
+  return parts.join(' · ');
+}
+
 /* ================= Копия в GitHub (рядом с дневником «Пути мага») ================= */
 function syncLoad() { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } }
 const SY = Object.assign({ dirtyState: true, shas: {}, last: 0, err: '', inited: false }, syncLoad());
@@ -587,7 +674,7 @@ async function ghGetText(path) {
   return { text: j.content ? b64d(j.content) : '', sha: j.sha };
 }
 function stateText() {
-  return JSON.stringify({ app: APP, v: VERSION, saved: new Date().toISOString(), note: 'Доска задач: задачи, связи «что за чем», порядок очереди. Читаемая сводка — board.md рядом.', state: S }, null, 1);
+  return JSON.stringify({ app: APP, v: VERSION, saved: new Date().toISOString(), note: 'Доска задач: задачи, связи «что за чем», порядок очереди; daily — задачи на каждый день с отметками по дням. Читаемая сводка — board.md рядом.', state: S }, null, 1);
 }
 function queueList(g) {
   const idx = new Map(S.qorder.map((id, i) => [id, i]));
@@ -604,6 +691,11 @@ function boardMD() {
   const cnt = s => S.tasks.filter(t => t.st === s).length;
   let m = '# Доска · копия от ' + dayTime(now) + '\n\n';
   m += 'Задач: ' + S.tasks.length + ' · надо ' + cnt('todo') + ' · в работе ' + cnt('doing') + ' · жду ' + cnt('wait') + ' · готово ' + cnt('done') + '\n';
+  if (S.daily.length) {
+    const dl = dSorted();
+    m += '\n## Каждый день — сегодня сделано ' + dl.filter(d => d.done[td]).length + ' из ' + dl.length + '\n\n';
+    m += dl.map(d => { const s = dStats(d); return '- ' + (d.from ? d.from + '–' + d.to + ' · ' : '') + d.t + ' — ' + (d.done[td] ? 'сегодня ✓' : 'сегодня ещё нет') + ' · за 7 дней ' + s.wk + ' из ' + s.wn + (s.streak ? ' · подряд ' + nDays(s.streak) : '') + (d.cm ? ' · ' + d.cm : '') + '\n'; }).join('');
+  }
   for (const w of [mon, addDays(mon, 7)]) {
     const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(w, i)).filter(k => dayTasks(k).length);
     if (!days.length) continue;
@@ -644,7 +736,7 @@ async function pushNow(manual) {
   if (pushing) { schedulePush(4000); return false; }
   flushSave(); freshen();
   if (!SY.inited) { SY.dirtyState = true; SY.inited = true; syncSave(); }
-  if (!manual && (!SY.dirtyState || (!S.tasks.length && !SY.last))) return true;
+  if (!manual && (!SY.dirtyState || (!S.tasks.length && !S.daily.length && !SY.last))) return true;
   clearTimeout(pushT);
   pushing = true;
   let ok = false;
@@ -697,6 +789,7 @@ function render() {
   const h = route();
   if (h.startsWith('#day/')) renderDay(decodeURIComponent(h.slice(5)));
   else if (h === '#queue') renderQueue();
+  else if (h === '#daily') renderDaily();
   else if (h === '#week') renderWeek();
   else if (h === '#month') renderMonth();
   else if (h === '#settings') renderSettings();
@@ -750,22 +843,26 @@ function hideToast() { clearTimeout(toastT); $('#toast').hidden = true; }
 
 function navBar(on) {
   const g = gIndex(), td = todayKey();
-  const qn = S.tasks.filter(t => t.st !== 'wait' && avail(t, g)).length;
+  const dl = S.daily.filter(d => !d.done[td]).length;
+  const qn = S.tasks.filter(t => t.st !== 'wait' && avail(t, g)).length + dl;
   const tn = S.tasks.filter(t => t.day === td && t.st !== 'done').length;
-  const b = (k, ic, label, n) => '<button type="button" data-go="' + k + '" class="' + (on === k ? 'on' : '') + '">' + ic + label + (n ? '<span class="bdg">' + n + '</span>' : '') + '</button>';
-  return '<nav class="nav">' + b('board', ICON.board, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
+  const b = (k, ic, label, n) => '<button type="button" data-go="' + k + '" class="' + (on === k ? 'on' : '') + '">' + ic + '<span class="nl">' + label + '</span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + '</button>';
+  return '<nav class="nav">' + b('board', ICON.board, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('daily', ICON.rep, 'Ежедневно', dl) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
+}
+function goTab(go) {
+  if (go === 'board') {
+    const d = history.state && history.state.d || 0;
+    if (d > 0) history.go(-d); else { history.replaceState({ d: 0 }, '', '#board'); render(); }
+    return;
+  }
+  if (route() === '#board') nav('#' + go);
+  else { history.replaceState({ d: (history.state && history.state.d) || 1 }, '', '#' + go); render(); }
 }
 function bindNav(on) {
   $$('.nav [data-go]').forEach(b => b.onclick = () => {
     const go = b.dataset.go;
     if (go === on && !route().startsWith('#day/')) return;
-    if (go === 'board') {
-      const d = history.state && history.state.d || 0;
-      if (d > 0) history.go(-d); else { history.replaceState({ d: 0 }, '', '#board'); render(); }
-      return;
-    }
-    if (route() === '#board') nav('#' + go);
-    else { history.replaceState({ d: (history.state && history.state.d) || 1 }, '', '#' + go); render(); }
+    goTab(go);
   });
 }
 /* горизонтальный свайп: соседняя неделя, день или месяц */
@@ -899,6 +996,41 @@ function bindWhen(root, obj, onChange) {
   };
   paint();
 }
+/* время задачи на каждый день: по желанию */
+function timeHTML() {
+  return '<div class="tmx"><div class="chips t-q"><button type="button" class="chip" data-q="0">Без времени</button><button type="button" class="chip" data-q="1">Со временем</button></div>' +
+    '<div class="w-grid"><label class="wf tm"><span>С</span><input type="time" class="t-f"></label><label class="wf tm"><span>До</span><input type="time" class="t-t"></label></div>' +
+    '<div class="t-n"></div></div>';
+}
+function bindTime(root, obj, onChange) {
+  const box = $('.tmx', root), f = $('.t-f', root), to = $('.t-t', root), n = $('.t-n', root);
+  const endOf = (from, len) => ofMin(Math.min(dm(from) + len, CUT * 60 + 1439));
+  const paint = () => {
+    f.value = obj.from || ''; to.value = obj.to || '';
+    $$('.t-q .chip', root).forEach(c => c.classList.toggle('on', (c.dataset.q === '1') === !!obj.from));
+    box.classList.toggle('off', !obj.from);
+    n.classList.remove('bad');
+    n.textContent = obj.from ? 'Каждый день ' + obj.from + '–' + obj.to + ': видна в «Неделе» и «По часам»' : 'Только в «Ежедневно» и в Очереди';
+  };
+  $('.t-q', root).onclick = ev => {
+    const c = ev.target.closest('[data-q]'); if (!c) return;
+    if (c.dataset.q === '1') { if (!obj.from) { obj.from = obj.hint || '09:00'; obj.to = endOf(obj.from, 30); } }
+    else { obj.from = null; obj.to = null; }
+    paint(); onChange();
+  };
+  f.onchange = () => {
+    if (!isTime(f.value)) { paint(); return; }
+    const len = obj.from && obj.to ? span(obj)[1] - span(obj)[0] : 30;   // сдвиг начала двигает и конец
+    obj.from = f.value; obj.to = endOf(obj.from, len);
+    paint(); onChange();
+  };
+  to.onchange = () => {
+    if (!isTime(to.value)) { paint(); return; }
+    if (dm(to.value) <= dm(obj.from)) { paint(); n.textContent = '«До» должно быть позже «С»'; n.classList.add('bad'); return; }
+    obj.to = to.value; paint(); onChange();
+  };
+  paint();
+}
 function taskSheet(id) {
   const g = gIndex(), t = g.T.get(id); if (!t) return;
   const seg = () => ['todo', 'doing', 'wait', 'done'].map(s => '<button type="button" data-s="' + s + '" class="' + (t.st === s ? 'on' : '') + '">' + STL[s] + '</button>').join('');
@@ -915,6 +1047,7 @@ function taskSheet(id) {
     '<div class="lk-g">После неё</div>' + (C.length ? C.map(x => chip(x, id + '>' + x.id)).join('') : '<span class="lk-0">— дальше ничего</span>') + '</div>' +
     '<button type="button" class="btn sec" id="ts-next">' + ICON.plus + ' Следующая задача</button>' +
     '<button type="button" class="btn sec" id="ts-link">' + ICON.link + ' Связать: после неё идёт…</button>' +
+    (!P.length && !C.length ? '<button type="button" class="btn sec" id="ts-rep">' + ICON.repS + ' Делать каждый день</button>' : '') +
     '<button type="button" class="btn dan" id="ts-del">' + ICON.trash + ' Удалить задачу</button>', sh => {
       const ti = $('#ts-t', sh), cm = $('#ts-cm', sh);
       const commit = () => {
@@ -947,22 +1080,51 @@ function taskSheet(id) {
       $('#ts-next', sh).onclick = () => { commit(); save(); newTaskSheet({ after: id }); };
       $('#ts-link', sh).onclick = () => { commit(); save(); linkSheet(id); };
       $('#ts-del', sh).onclick = () => delTask(id);
+      if ($('#ts-rep', sh)) $('#ts-rep', sh).onclick = () => toDaily(id);
     }, () => { const sh = $('#sheet'); if (sh._commit && sh._commit()) save(); sh._commit = null; rerenderKeep(); });
+}
+/* разовая задача без связей становится задачей на каждый день */
+function toDaily(id) {
+  const t = S.tasks.find(x => x.id === id); if (!t) return;
+  const sh = $('#sheet'); if (sh._commit) sh._commit();
+  const snap = JSON.stringify({ tasks: S.tasks, links: S.links, qorder: S.qorder, daily: S.daily });
+  const td = todayKey();
+  const d = fixDaily({ id: uid(), t: t.t, cm: t.cm, created: Date.now(), from: t.day ? t.from : null, to: t.day ? t.to : null, done: {} });
+  if (t.st === 'done' && t.doneAt && keyOf(new Date(t.doneAt - CUT * 3600e3)) === td) d.done[td] = t.doneAt;
+  S.daily.push(d);
+  S.tasks = S.tasks.filter(x => x.id !== id); S.qorder = S.qorder.filter(x => x !== id);
+  save(); vib(10);
+  closeSheet().then(() => {
+    rerenderKeep();
+    toast('Теперь каждый день: ' + d.t, 'Вернуть', () => { const o = JSON.parse(snap); S.tasks = o.tasks.map(fixTask); S.links = o.links; S.qorder = o.qorder; S.daily = o.daily.map(fixDaily); save(); rerenderKeep(); });
+  });
 }
 function newTaskSheet(o) {
   o = o || {};
   const tmp = { st: 'todo', day: o.day || null, from: o.from || null, to: o.to || null };
   if (tmp.day && !tmp.from) tmp.from = suggestFrom(tmp.day, null);
   if (tmp.day && !tmp.to) tmp.to = ofMin(dm(tmp.from) + 60);
+  const tmpD = { from: null, to: null, hint: o.from || null };   // время задачи на каждый день — по желанию
   const after = o.after ? S.tasks.find(t => t.id === o.after) : null;
+  let kind = !after && o.kind === 'daily' ? 'daily' : 'once';
   openSheet('<div class="sh-t">Новая задача</div>' + (after ? '<div class="sh-s">Идёт после «' + esc(after.t) + '»</div>' : '') +
+    (after ? '' : '<div class="seg kind" id="nt-k"><button type="button" data-k="once">Один раз</button><button type="button" data-k="daily">' + ICON.repS + 'Каждый день</button></div>') +
     '<label class="field"><span>Что сделать</span><input id="nt-t" class="big" maxlength="200" autocomplete="off" enterkeyhint="next"></label>' +
     '<label class="field"><span>Комментарий — можно пусто</span><input id="nt-cm" class="cm-in" maxlength="300" autocomplete="off" enterkeyhint="done"></label>' +
-    '<div class="sh-lab">Когда</div>' + whenHTML() +
+    '<div id="nt-once"><div class="sh-lab">Когда</div>' + whenHTML() + '</div>' +
+    '<div id="nt-daily"><div class="sh-lab">Время — по желанию</div>' + timeHTML() + '<div class="hang">Отметил — исчезает до утра, в 5:00 снова в списке.</div></div>' +
     '<div class="err" id="nt-err"></div>' +
     '<button type="button" class="btn pri" id="nt-ok">Создать</button>' +
     '<button type="button" class="btn sec" id="nt-more">Создать и добавить следующую</button>', sh => {
       bindWhen(sh, tmp, () => {});
+      bindTime(sh, tmpD, () => {});
+      const setKind = k => {
+        kind = k;
+        $$('#nt-k [data-k]', sh).forEach(b => b.classList.toggle('on', b.dataset.k === k));
+        $('#nt-once', sh).hidden = k === 'daily'; $('#nt-daily', sh).hidden = k !== 'daily'; $('#nt-more', sh).hidden = k === 'daily';
+      };
+      if ($('#nt-k', sh)) $('#nt-k', sh).onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) setKind(b.dataset.k); };
+      setKind(kind);
       const ti = $('#nt-t', sh), cm = $('#nt-cm', sh);
       setTimeout(() => { try { ti.focus(); } catch (_) {} }, 60);
       ti.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); cm.focus(); } };
@@ -970,13 +1132,18 @@ function newTaskSheet(o) {
       const create = () => {
         const title = ti.value.trim();
         if (!title) { $('#nt-err', sh).textContent = 'Впиши, что сделать'; ti.focus(); return null; }
+        if (kind === 'daily') {
+          const d = fixDaily({ id: uid(), t: title, cm: cm.value.trim(), created: Date.now(), from: tmpD.from, to: tmpD.to, done: {} });
+          S.daily.push(d); save(); vib(10);
+          return d;
+        }
         const t = fixTask({ id: uid(), t: title, cm: cm.value.trim(), st: 'todo', created: Date.now(), day: tmp.day, from: tmp.from, to: tmp.to });
         S.tasks.push(t);
         if (after && S.tasks.includes(after)) S.links.push({ a: after.id, b: t.id });
         save(); FLASH = t.id; vib(10);
         return t;
       };
-      $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast('Добавлена: ' + t.t)); };
+      $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast('Добавлена: ' + t.t + (kind === 'daily' ? ' — будет каждый день' : ''))); };
       $('#nt-more', sh).onclick = () => {
         const t = create(); if (!t) return;
         newTaskSheet({ after: t.id, day: tmp.day ? tmp.day : null });
@@ -1073,19 +1240,30 @@ function qRow(t, now) {
 }
 const waitText = n => n === 1 ? '1 задача ждёт своей очереди в цепочке' : nTasks(n) + ' ждут своей очереди в цепочках';
 function renderQueue() {
-  const g = gIndex(), now = Date.now(), q = queueList(g);
+  const g = gIndex(), now = Date.now(), q = queueList(g), td = todayKey();
   const doo = q.filter(t => t.st !== 'wait'), wt = q.filter(t => t.st === 'wait');
   const blocked = S.tasks.filter(t => t.st !== 'done' && !avail(t, g)).length;
-  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Очередь</h1><div class="sub">' +
-    (q.length ? doo.length + ' можно делать' + (wt.length ? ' · жду ' + wt.length : '') : 'Сейчас делать нечего') + '</div></div></div>' +
-    '<div class="body" id="q-body">' +
+  const dAll = dSorted(), dl = dAll.filter(d => !d.done[td]);
+  const dHTML = !dAll.length ? '' : dl.length
+    ? '<div class="q-grp">Каждый день · осталось ' + dl.length + ' из ' + dAll.length + '</div><div class="dlist">' + dl.map(d => dRow(d, td)).join('') + '</div>'
+    : '<button type="button" class="d-all" id="q-dall">' + ICON.checkS + 'Каждый день: всё сделано · ' + dAll.length + ' из ' + dAll.length + '</button>';
+  const sub = [dl.length ? 'каждый день: ' + dl.length : '', q.length ? doo.length + ' можно делать' + (wt.length ? ' · жду ' + wt.length : '') : ''].filter(Boolean).join(' · ') || 'Сейчас делать нечего';
+  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Очередь</h1><div class="sub">' + sub + '</div></div></div>' +
+    '<div class="body" id="q-body">' + dHTML +
     (doo.length ? '<div class="q-grp">Делать</div><div class="ql" data-g="do">' + doo.map(t => qRow(t, now)).join('') + '</div>' : '') +
     (wt.length ? '<div class="q-grp">Жду</div><div class="ql" data-g="wait">' + wt.map(t => qRow(t, now)).join('') + '</div>' : '') +
     (q.length ? '<p class="hint">Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.<br>Здесь только то, что уже можно делать' + (blocked ? ': ещё ' + waitText(blocked) : '') + '.</p>'
+      : dAll.length ? (S.tasks.length ? '<p class="hint">Разовых задач, которые можно делать, сейчас нет' + (blocked ? ': ' + waitText(blocked) : '') + '.</p>' : '')
       : '<div class="empty"><b>' + (S.tasks.length ? 'Всё, что можно, сделано' : 'Пока пусто') + '</b>' + (blocked ? waitText(blocked)[0].toUpperCase() + waitText(blocked).slice(1) + '.' : 'Сюда встают задачи, которые уже можно делать: всё, что перед ними, готово.') + '</div>') +
     '</div>' + navBar('queue') + '</div>';
   $('#q-body').addEventListener('click', ev => {
+    if (ev.target.closest('#q-dall')) { goTab('daily'); return; }
     const row = ev.target.closest('.qr'); if (!row) return;
+    if (row.dataset.did) {
+      const d = S.daily.find(x => x.id === row.dataset.did); if (!d) return;
+      if (ev.target.closest('.qd')) dailyTick(d); else if (ev.target.closest('.qb')) dailySheet(d.id);
+      return;
+    }
     const t = S.tasks.find(x => x.id === row.dataset.id); if (!t) return;
     if (ev.target.closest('.qd')) doneWithToast(t);
     else if (ev.target.closest('.qb')) taskSheet(t.id);
@@ -1141,11 +1319,121 @@ function startDrag(e, h, list) {
   h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
 }
 
+/* ================= Каждый день: экран и шторка ================= */
+function dRow(d, k) {
+  const on = !!d.done[k];
+  return '<div class="qr dly' + (on ? ' on' : '') + '" data-did="' + d.id + '">' +
+    '<div class="hd">' + ICON.rep + '</div>' +
+    '<button type="button" class="qb"><div class="qt">' + esc(d.t || 'Без названия') + '</div>' + (d.cm ? '<div class="qc">' + esc(d.cm) + '</div>' : '') +
+    '<div class="qm">' + dMeta(d) + '</div></button>' +
+    '<button type="button" class="qd' + (on ? ' un' : '') + '" aria-label="' + (on ? 'Снять отметку' : 'Сделано сегодня') + '">' + ICON.check + '</button></div>';
+}
+function dailyMark(d, k, on) {
+  if (on) d.done[k] = Date.now(); else delete d.done[k];
+  save(); vib(on ? 15 : 8);
+}
+/* галочка в Очереди и на экране «Каждый день»: отметить сегодня или снять отметку */
+function dailyTick(d) {
+  const td = todayKey();
+  if (!d.done[td]) {
+    dailyMark(d, td, true); rerenderKeep();
+    const s = dStats(d);
+    toast('Готово на сегодня: ' + d.t + (s.streak >= 2 ? ' · 🔥 ' + nDays(s.streak) + ' подряд' : ''), 'Вернуть', () => { delete d.done[td]; save(); rerenderKeep(); });
+  } else {
+    const at = d.done[td];
+    dailyMark(d, td, false); rerenderKeep();
+    toast('Снял отметку: ' + d.t, 'Вернуть', () => { d.done[td] = at; save(); rerenderKeep(); });
+  }
+}
+function renderDaily() {
+  const td = todayKey(), all = dSorted(), left = all.filter(d => !d.done[td]), dn = all.filter(d => d.done[td]);
+  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Ежедневно</h1><div class="sub">' +
+    (all.length ? 'Сегодня сделано ' + dn.length + ' из ' + all.length : 'Задачи, которые повторяются') + '</div></div></div>' +
+    '<div class="body" id="dl-body" style="padding-bottom:96px">' +
+    (all.length
+      ? (left.length ? '<div class="q-grp">Осталось сегодня · ' + left.length + '</div>' + left.map(d => dRow(d, td)).join('') : '<div class="d-all">' + ICON.checkS + 'На сегодня всё сделано</div>') +
+        (dn.length ? '<div class="q-grp">Сделано сегодня · ' + dn.length + '</div>' + dn.map(d => dRow(d, td)).join('') : '') +
+        '<p class="hint">Отметил — до утра уходит из Очереди, в 5:00 снова в списке.<br>Точки — последние 7 дней, 🔥 — дней подряд.</p>'
+      : '<div class="empty"><b>Пока пусто</b>Здесь то, что делаешь каждый день. Отметил — исчезает до утра, в 5:00 снова в списке.' +
+        '<button type="button" class="btn pri" id="dl-first">' + ICON.plus + ' Первая задача</button></div>') +
+    '</div>' + (all.length ? '<button type="button" class="fab" id="dl-add">' + ICON.plus + 'Задача</button>' : '') + navBar('daily') + '</div>';
+  const add = () => newTaskSheet({ kind: 'daily' });
+  if ($('#dl-first')) $('#dl-first').onclick = add;
+  if ($('#dl-add')) $('#dl-add').onclick = add;
+  $('#dl-body').addEventListener('click', ev => {
+    const row = ev.target.closest('.qr'); if (!row) return;
+    const d = S.daily.find(x => x.id === row.dataset.did); if (!d) return;
+    if (ev.target.closest('.qd')) dailyTick(d); else if (ev.target.closest('.qb')) dailySheet(d.id);
+  });
+  bindNav('daily');
+}
+/* шторка задачи на каждый день; day — день, с которого её открыли (неделя, день по часам) */
+function dailySheet(id, day) {
+  const d = S.daily.find(x => x.id === id); if (!d) return;
+  const td = todayKey(), fut = !!day && day > td, k0 = day && !fut ? day : td;
+  const doBtn = () => {
+    const on = !!d.done[k0], lab = k0 === td ? 'сегодня' : dayShort(k0);
+    if (fut) return '<button type="button" class="btn sec" id="ds-do" disabled>' + esc(dayShort(day)) + ' ещё не наступил</button>';
+    return on ? '<button type="button" class="btn sec" id="ds-do">' + ICON.checkS + ' Сделано ' + lab + ' в ' + hm(d.done[k0]) + ' · снять</button>'
+      : '<button type="button" class="btn okb" id="ds-do">' + ICON.checkS + ' Сделано ' + lab + '</button>';
+  };
+  const week = () => {
+    const s = dStats(d);
+    return s.dots.map((x, i) => {
+      const k = addDays(td, i - 6), dt = dateOf(k);
+      return '<button type="button" class="' + x + (k === td ? ' td' : '') + '" data-k="' + k + '" aria-label="' + esc(dayTitle(k)) + '">' + WD2[dt.getDay()] + '<i>' + (x === 'dn' ? ICON.checkXS : '') + '</i>' + dt.getDate() + '</button>';
+    }).join('');
+  };
+  const statLine = () => { const s = dStats(d); return 'За 7 дней: <b>' + s.wk + ' из ' + s.wn + '</b> · ' + (s.streak ? '🔥 ' + nDays(s.streak) + ' подряд' : 'серии пока нет'); };
+  const since = () => 'Повторяется каждый день с ' + dayShort(createdKey(d));
+  openSheet(
+    '<label class="field"><span>Каждый день</span><input id="ds-t" class="big" value="' + esc(d.t) + '" maxlength="200" autocomplete="off" enterkeyhint="done"></label>' +
+    '<label class="field"><span>Комментарий</span><input id="ds-cm" class="cm-in" value="' + esc(d.cm) + '" maxlength="300" autocomplete="off" enterkeyhint="done"></label>' +
+    '<div id="ds-dob">' + doBtn() + '</div>' +
+    '<div class="sh-lab">Последние 7 дней — нажми на день, чтобы поправить</div><div class="d7b" id="ds-7">' + week() + '</div>' +
+    '<div class="ds-st" id="ds-st">' + statLine() + '</div>' +
+    '<div class="sh-lab">Время — по желанию</div>' + timeHTML() +
+    '<div class="hang" id="ds-since">' + esc(since()) + '</div>' +
+    '<button type="button" class="btn dan" id="ds-del">' + ICON.trash + ' Удалить</button>', sh => {
+      const ti = $('#ds-t', sh), cm = $('#ds-cm', sh);
+      const commit = () => {
+        if (!S.daily.includes(d)) return false;
+        const v = ti.value.trim(), c = cm.value.trim();
+        let ch = false;
+        if (v && v !== d.t) { d.t = v; ch = true; }
+        if (c !== d.cm) { d.cm = c; ch = true; }
+        return ch;
+      };
+      sh._commit = commit;
+      [ti, cm].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } }));
+      const repaint = () => { $('#ds-dob', sh).innerHTML = doBtn(); $('#ds-7', sh).innerHTML = week(); $('#ds-st', sh).innerHTML = statLine(); $('#ds-since', sh).textContent = since(); };
+      $('#ds-dob', sh).onclick = ev => { if (fut || !ev.target.closest('#ds-do')) return; dailyMark(d, k0, !d.done[k0]); repaint(); };
+      $('#ds-7', sh).onclick = ev => {
+        const b = ev.target.closest('[data-k]'); if (!b) return;
+        const k = b.dataset.k;
+        if (k < createdKey(d)) d.created = midnight(k) + CUT * 3600e3;   // отметил день раньше создания — значит, делал её и тогда
+        dailyMark(d, k, !d.done[k]); repaint();
+      };
+      bindTime(sh, d, () => save());
+      $('#ds-del', sh).onclick = () => delDaily(id);
+    }, () => { const sh = $('#sheet'); if (sh._commit && sh._commit()) save(); sh._commit = null; rerenderKeep(); });
+}
+function delDaily(id) {
+  const d = S.daily.find(x => x.id === id); if (!d) return;
+  const snap = JSON.stringify(S.daily);
+  S.daily = S.daily.filter(x => x.id !== id); save();
+  closeSheet().then(() => {
+    rerenderKeep();
+    toast('Удалена: ' + d.t, 'Вернуть', () => { S.daily = JSON.parse(snap).map(fixDaily); save(); rerenderKeep(); });
+  });
+}
+
 /* ================= Неделя ================= */
 let WEEK = null;
-function loadBar(list, k, now) {
+function loadBar(list, k, now, dl) {
   const H0 = CUT * 60, pc = m => Math.max(0, Math.min(100, (m - H0) / 1440 * 100));
-  let s = list.map(t => { const [a, b] = span(t); return '<i class="' + (t.st === 'done' ? 'dn' : missed(t, now) ? 'ms' : '') + '" style="left:' + pc(a).toFixed(2) + '%;width:' + Math.max(0.8, pc(b) - pc(a)).toFixed(2) + '%"></i>'; }).join('');
+  const seg = (t, cls) => { const [a, b] = span(t); return '<i class="' + cls + '" style="left:' + pc(a).toFixed(2) + '%;width:' + Math.max(0.8, pc(b) - pc(a)).toFixed(2) + '%"></i>'; };
+  let s = list.map(t => seg(t, t.st === 'done' ? 'dn' : missed(t, now) ? 'ms' : '')).join('') + (dl || []).map(d => seg(d, d.done[k] ? 'dn' : 'rp')).join('');
   if (k === todayKey()) s += '<b style="left:' + pc((now - midnight(k)) / 60000).toFixed(2) + '%"></b>';
   return '<div class="bar">' + s + '</div>';
 }
@@ -1155,14 +1443,26 @@ function wRow(t, now) {
     '<span class="nm">' + esc(t.t || 'Без названия') + (ms ? '<i>не сделано</i>' : t.cm ? '<s>' + esc(t.cm) + '</s>' : '') + '</span>' +
     (t.st === 'done' ? '<span class="ok">' + ICON.checkS + '</span>' : '') + '</button>';
 }
+/* задача на каждый день в списке дня: сделано — серая с галочкой, прошлый день без отметки — «пропущено» */
+function wRowD(d, k, td) {
+  const on = !!d.done[k], past = k < td;
+  return '<button type="button" class="wr dly' + (on ? ' s-done' : past ? ' dmiss' : '') + '" data-did="' + d.id + '" data-k="' + k + '"><span class="tm">' + d.from + '–' + d.to + '</span>' +
+    '<span class="nm">' + ICON.repS + esc(d.t || 'Без названия') + (past && !on ? '<i class="dm">пропущено</i>' : '') + '</span>' +
+    (on ? '<span class="ok">' + ICON.checkS + '</span>' : '') + '</button>';
+}
+/* разовые задачи дня и задачи на каждый день со временем — по порядку */
+function dayRows(k, td, now) {
+  return dayTasks(k).concat(dayDaily(k)).sort((a, b) => span(a)[0] - span(b)[0]).map(t => isDaily(t) ? wRowD(t, k, td) : wRow(t, now)).join('');
+}
 function weekDay(k, td, now) {
-  const list = dayTasks(k), d = dateOf(k), busy = list.reduce((s, t) => s + span(t)[1] - span(t)[0], 0);
+  const list = dayTasks(k), dl = dayDaily(k), all = list.concat(dl), d = dateOf(k), busy = all.reduce((s, t) => s + span(t)[1] - span(t)[0], 0);
   return '<section class="wd' + (k === td ? ' today' : '') + '">' +
     '<div class="wd-h"><button type="button" class="wd-open" data-open="' + k + '"><b>' + WDC[d.getDay()] + ' ' + d.getDate() + '</b>' + MON3[d.getMonth()] + (k === td ? '<em>сегодня</em>' : '') +
-    '<span>' + (list.length ? list.length + ' · ' + dur(busy) : 'свободно') + '</span></button>' +
+    '<span>' + (all.length ? all.length + ' · ' + dur(busy) : 'свободно') + '</span></button>' +
     '<button type="button" class="wd-add" data-add="' + k + '" aria-label="Добавить задачу">' + ICON.plus + '</button></div>' +
-    (list.length ? loadBar(list, k, now) : '') + list.map(t => wRow(t, now)).join('') + '</section>';
+    (all.length ? loadBar(list, k, now, dl) : '') + dayRows(k, td, now) + '</section>';
 }
+const openRow = r => { if (r.dataset.did) dailySheet(r.dataset.did, r.dataset.k); else taskSheet(r.dataset.id); };
 function renderWeek() {
   const td = todayKey(), now = Date.now();
   if (!WEEK) WEEK = mondayOf(td);
@@ -1184,7 +1484,7 @@ function renderWeek() {
     const o = ev.target.closest('[data-open]'), a = ev.target.closest('[data-add]'), r = ev.target.closest('.wr');
     if (o) { DAY_TAB = 'week'; nav('#day/' + o.dataset.open); }
     else if (a) addToDaySheet(a.dataset.add);
-    else if (r) taskSheet(r.dataset.id);
+    else if (r) openRow(r);
   });
   swipeNav($('.scr'), () => go(7), () => go(-7));
   bindNav('week');
@@ -1203,27 +1503,32 @@ function packDay(list) {
 }
 function renderDay(k) {
   if (!/^\d{4}-\d\d-\d\d$/.test(k)) { history.replaceState(history.state, '', '#week'); renderWeek(); return; }
-  const td = todayKey(), now = Date.now(), list = dayTasks(k), H0 = CUT * 60;
-  const busy = list.reduce((s, t) => s + span(t)[1] - span(t)[0], 0);
+  const td = todayKey(), now = Date.now(), list = dayTasks(k), dl = dayDaily(k), all = list.concat(dl), H0 = CUT * 60;
+  const busy = all.reduce((s, t) => s + span(t)[1] - span(t)[0], 0);
   let hrs = '';
   for (let i = 0; i <= 24; i++) hrs += '<div class="hr" style="top:' + (DTOP + i * PXH) + 'px"><span>' + (i < 24 ? ofMin(H0 + i * 60) : '') + '</span></div>';
   hrs += '<div class="night" style="top:' + (DTOP + (24 * 60 - H0) * PXM) + 'px;height:' + (CUT * PXH) + 'px"></div>';
-  const blocks = packDay(list).map(e => {
+  const blocks = packDay(all).map(e => {
     const top = DTOP + (e.a - H0) * PXM, h = Math.max(26, (e.b - e.a) * PXM - 2), t = e.t;
     const w = 'calc((100% - 52px) / ' + e.n + ' - 3px)', left = 'calc(50px + (100% - 52px) / ' + e.n + ' * ' + e.col + ')';
+    if (isDaily(t)) {
+      const on = !!t.done[k], past = k < td;
+      return '<div class="blk dly' + (on ? ' s-done' : past ? ' dmiss' : '') + (h < 44 ? ' short' : '') + '" data-did="' + t.id + '" style="top:' + top + 'px;height:' + h + 'px;left:' + left + ';width:' + w + '" role="button" tabindex="0">' +
+        '<b>' + ICON.repS + esc(t.t || 'Без названия') + '</b><small>' + t.from + '–' + t.to + ' · каждый день' + (on ? ' · сделано' : past ? ' · пропущено' : '') + '</small></div>';
+    }
     return '<div class="blk s-' + t.st + (missed(t, now) ? ' miss' : '') + (h < 44 ? ' short' : '') + '" data-id="' + t.id + '" style="top:' + top + 'px;height:' + h + 'px;left:' + left + ';width:' + w + '" role="button" tabindex="0">' +
       '<b>' + esc(t.t || 'Без названия') + '</b><small>' + t.from + '–' + t.to + (missed(t, now) ? ' · не сделано' : t.st !== 'todo' ? ' · ' + ST[t.st] : '') + '</small></div>';
   }).join('');
   const nowM = (now - midnight(k)) / 60000;
   const nowl = k === td && nowM >= H0 && nowM <= H0 + 1440 ? '<div class="nowl" style="top:' + (DTOP + (nowM - H0) * PXM) + 'px"></div>' : '';
   app.innerHTML = '<div class="scr swipe"><div class="top back"><button type="button" class="icon-btn" id="d-back" aria-label="Назад">' + ICON.back + '</button>' +
-    '<div class="ttl"><h1>' + esc(dayTitle(k)) + '</h1><div class="sub">' + (list.length ? nTasks(list.length) + ' · ' + dur(busy) : 'Свободный день — нажми на час, чтобы добавить') + '</div></div>' +
+    '<div class="ttl"><h1>' + esc(dayTitle(k)) + '</h1><div class="sub">' + (all.length ? [list.length ? nTasks(list.length) : '', dl.length ? 'каждый день ' + dl.length : ''].filter(Boolean).join(' · ') + ' · ' + dur(busy) : 'Свободный день — нажми на час, чтобы добавить') + '</div></div>' +
     '<button type="button" class="icon-btn" id="d-prev" aria-label="Вчера">' + ICON.prev + '</button><button type="button" class="icon-btn" id="d-next" aria-label="Завтра">' + ICON.next + '</button></div>' +
     '<div class="body" id="d-body"><div class="dv" id="dv" style="height:' + (DTOP + 24 * PXH + 10) + 'px">' + hrs + blocks + nowl + '</div></div>' + navBar(DAY_TAB) + '</div>';
   const body = $('#d-body');
   if (DAY_SEEN !== k) {
     DAY_SEEN = k;
-    const at = k === td ? nowM - 60 : (list.length ? span(list[0])[0] : 9 * 60) - 30;
+    const at = k === td ? nowM - 60 : (all.length ? Math.min(...all.map(t => span(t)[0])) : 9 * 60) - 30;
     body.scrollTop = Math.max(0, DTOP + (Math.max(at, H0) - H0) * PXM);
   }
   $('#d-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 0 }, '', '#week'); render(); } };
@@ -1231,7 +1536,7 @@ function renderDay(k) {
   $('#d-prev').onclick = () => go(-1);
   $('#d-next').onclick = () => go(1);
   $('#dv').addEventListener('click', ev => {
-    const b = ev.target.closest('.blk'); if (b) { taskSheet(b.dataset.id); return; }
+    const b = ev.target.closest('.blk'); if (b) { if (b.dataset.did) dailySheet(b.dataset.did, k); else taskSheet(b.dataset.id); return; }
     const r = $('#dv').getBoundingClientRect();
     if (ev.clientX - r.left < 48) return;
     let m = H0 + (ev.clientY - r.top - DTOP) / PXM;
@@ -1260,7 +1565,7 @@ function renderMonth() {
     return '<button type="button" class="mc' + (k.slice(0, 7) !== MONTH ? ' out' : '') + (k === td ? ' today' : '') + (k === MSEL ? ' sel' : '') + (wd === 0 || wd === 6 ? ' we' : '') + '" data-d="' + k + '" aria-label="' + esc(dayTitle(k)) + '">' +
       '<span class="mn">' + d.getDate() + '</span><span class="md">' + dots + '</span></button>';
   };
-  const sel = dayTasks(MSEL);
+  const nSel = dayTasks(MSEL).length + dayDaily(MSEL).length;
   const total = S.tasks.filter(t => t.day && t.day.slice(0, 7) === MONTH).length;
   app.innerHTML = '<div class="scr swipe"><div class="top"><div class="ttl"><h1>' + MONTHS_N[m - 1] + ' ' + y + '</h1><div class="sub">' + (total ? nTasks(total) + ' в календаре' : 'В этом месяце задач пока нет') + '</div></div>' +
     '<button type="button" class="icon-btn" id="m-prev" aria-label="Прошлый месяц">' + ICON.prev + '</button><button type="button" class="icon-btn" id="m-next" aria-label="Следующий месяц">' + ICON.next + '</button></div>' +
@@ -1269,7 +1574,7 @@ function renderMonth() {
     '<div class="mg" id="mg">' + cells.map(cell).join('') + '</div>' +
     '<div class="ag"><div class="ag-h"><b>' + esc(dayTitle(MSEL)) + '</b><button type="button" class="chip" id="ag-open">По часам</button>' +
     '<button type="button" class="wd-add" id="ag-add" aria-label="Добавить задачу">' + ICON.plus + '</button></div>' +
-    (sel.length ? sel.map(t => wRow(t, now)).join('') : '<div class="ag-0">Свободно</div>') + '</div></div>' + navBar('month') + '</div>';
+    (nSel ? dayRows(MSEL, td, now) : '<div class="ag-0">Свободно</div>') + '</div></div>' + navBar('month') + '</div>';
   const go = n => { const d = new Date(y, m - 1 + n, 1); MONTH = d.getFullYear() + '-' + p2(d.getMonth() + 1); render(); };
   $('#m-prev').onclick = () => go(-1);
   $('#m-next').onclick = () => go(1);
@@ -1281,7 +1586,7 @@ function renderMonth() {
   });
   $('#ag-open').onclick = () => { DAY_TAB = 'month'; nav('#day/' + MSEL); };
   $('#ag-add').onclick = () => addToDaySheet(MSEL);
-  $('#m-body').addEventListener('click', ev => { const r = ev.target.closest('.wr'); if (r) taskSheet(r.dataset.id); });
+  $('#m-body').addEventListener('click', ev => { const r = ev.target.closest('.wr'); if (r) openRow(r); });
   swipeNav($('.scr'), () => go(1), () => go(-1));
   bindNav('month');
 }
@@ -1338,7 +1643,7 @@ function pullConfirm(r, at) {
   const st = migrate(JSON.parse(JSON.stringify(r.state)));
   const n = s => st.tasks.filter(t => t.st === s).length;
   openSheet('<div class="sh-t">Загрузить копию от ' + hm(at) + '?</div>' +
-    '<div class="sh-s">' + dayTime(at) + ': ' + nTasks(st.tasks.length) + ', связей ' + st.links.length + ', в календаре ' + st.tasks.filter(t => t.day).length + '.</div>' +
+    '<div class="sh-s">' + dayTime(at) + ': ' + nTasks(st.tasks.length) + ', связей ' + st.links.length + ', в календаре ' + st.tasks.filter(t => t.day).length + (st.daily.length ? ', каждый день ' + st.daily.length : '') + '.</div>' +
     '<div class="mv-all">надо ' + n('todo') + ' · в работе ' + n('doing') + ' · жду ' + n('wait') + ' · готово ' + n('done') + '</div>' +
     '<p style="margin:8px 2px">Всё, что сейчас в телефоне, заменится этой копией.</p>' +
     '<button type="button" class="btn pri" id="pl-ok">Загрузить</button><button type="button" class="btn sec" id="pl-no">Выбрать другое время</button>', sh => {
@@ -1393,7 +1698,7 @@ function renderSettings() {
     (canShareFiles() ? '<button type="button" class="btn sec" id="s-share">Отправить файл (Telegram, Диск…)</button>' : '') +
     '<button type="button" class="btn sec" id="s-load">Загрузить копию из файла</button></div>' +
     '<div class="card"><h2>Что внутри</h2><p class="muted" style="margin:0">' + nTasks(S.tasks.length) + ' · надо ' + n('todo') + ' · в работе ' + n('doing') + ' · жду ' + n('wait') + ' · готово ' + n('done') +
-    '<br>Связей «что за чем»: ' + S.links.length + ' · в календаре: ' + S.tasks.filter(t => t.day).length + '</p></div>' +
+    '<br>Связей «что за чем»: ' + S.links.length + ' · в календаре: ' + S.tasks.filter(t => t.day).length + '<br>Каждый день: ' + nTasks(S.daily.length) + '</p></div>' +
     '<div class="card"><h2>О приложении</h2><p class="muted" style="margin:0">Доска задач · версия ' + BUILD + '. Работает и без интернета.<br>Сутки на Доске идут с 5:00 до 5:00: задача в час ночи — это ещё вечер своего дня.<br><span id="s-persist"></span></p></div>' +
     '</div></div>';
   $('#s-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 0 }, '', '#board'); render(); } };
@@ -1424,7 +1729,7 @@ $('#file-backup').addEventListener('change', async e => {
   catch (_) { toast('Это не файл копии Доски'); return; }
   const st = migrate(data.state);
   openSheet('<div class="sh-t">Загрузить копию?</div>' +
-    '<div class="sh-s">Копия от ' + (data.saved ? dayTime(Date.parse(data.saved)) : '?') + ': ' + nTasks(st.tasks.length) + ', связей ' + st.links.length + '.</div>' +
+    '<div class="sh-s">Копия от ' + (data.saved ? dayTime(Date.parse(data.saved)) : '?') + ': ' + nTasks(st.tasks.length) + ', связей ' + st.links.length + (st.daily.length ? ', каждый день ' + st.daily.length : '') + '.</div>' +
     '<p style="margin:4px 2px 8px">Всё, что сейчас в телефоне, заменится данными из файла.</p>' +
     '<button type="button" class="btn pri" id="bk-ok">Загрузить</button><button type="button" class="btn sec" id="bk-no">Отмена</button>', sh => {
       $('#bk-no', sh).onclick = () => closeSheet();
