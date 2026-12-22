@@ -109,7 +109,7 @@ input,textarea,select{font:inherit;color:inherit}
 .qr.s-doing{box-shadow:inset 6px 0 0 var(--doing),var(--shadow)}
 .qr.s-wait{box-shadow:inset 6px 0 0 var(--wait),var(--shadow)}
 .qr.miss{border-color:var(--miss)}
-.hd{width:46px;flex:none;display:grid;place-items:center;color:#A2A6AF;touch-action:none;cursor:grab}
+.hd{width:44px;flex:none;display:grid;place-items:center;color:#A2A6AF;touch-action:none;cursor:grab}
 .qb{flex:1;min-width:0;padding:9px 4px;text-align:left}
 .qt{font-weight:680;font-size:16px;overflow-wrap:anywhere;line-height:1.25}
 .qc{color:var(--cm);font-size:13.5px;font-weight:620;margin-top:1px;overflow-wrap:anywhere}
@@ -118,10 +118,52 @@ input,textarea,select{font:inherit;color:inherit}
 .qm .w{color:var(--wait);font-weight:750}
 .qm .p{color:var(--accent);font-weight:700}
 .qm .m{color:var(--miss);font-weight:750}
-.qd{width:62px;flex:none;background:var(--ok);color:#fff;display:grid;place-items:center}
+.qd{width:56px;flex:none;background:var(--ok);color:#fff;display:grid;place-items:center}
 .qd:active{filter:brightness(.88)}
 .qr.drag{z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.22)!important;opacity:.97}
 .ql.dragging .qr:not(.drag){transition:transform .16s ease}
+/* ---------- очередь: на доску, сделано ---------- */
+.qp{width:52px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:750;color:var(--accent);background:var(--accent-soft);line-height:1.1}
+.qp svg{width:21px;height:21px}
+.qp.on{background:var(--accent);color:#fff}
+.qr.ob{border-color:#AEBEDF}
+.qm .ob{color:var(--accent);font-weight:750}
+.qm .af{color:#7A6127;font-weight:650}
+.qr.qblk .qt{color:#5A606C}
+.dn-tg{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:18px 0 4px;padding:0 4px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left}
+.dn-tg svg{transition:transform .15s}
+.dn-tg.open svg{transform:rotate(90deg)}
+.dr2{display:flex;align-items:stretch;background:#F4F3EF;border:1px solid var(--line);border-radius:14px;margin-bottom:6px;overflow:hidden}
+.dr2-b{flex:1;min-width:0;text-align:left;padding:8px 12px;min-height:52px}
+.dr2-t{display:block;font-weight:650;font-size:15px;color:var(--done);text-decoration:line-through;overflow-wrap:anywhere}
+.dr2-m{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.dr2-u{width:52px;flex:none;display:grid;place-items:center;color:var(--accent)}
+.top-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:14.5px;flex:none}
+.top-btn svg{width:20px;height:20px}
+/* ---------- доска: то, что делаю сейчас ---------- */
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sc,var(--accent))}
+.fc.s-doing{--sc:var(--doing)}
+.fc.s-wait{--sc:var(--wait)}
+.fc.miss{border-color:var(--miss)}
+.fc-b{display:block;width:100%;text-align:left;padding:14px 14px 10px 20px}
+.fc-t{font-weight:720;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.fc-cm{color:var(--cm);font-size:15px;font-weight:620;margin-top:3px;overflow-wrap:anywhere}
+.fc-m{font-size:13.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.fc-m .cs{font-weight:750}
+.fc.s-doing .cs{color:var(--doing)}
+.fc.s-wait .cs{color:var(--wait)}
+.fc-p{font-size:13.5px;color:var(--accent);font-weight:700;margin-top:4px}
+.fc-p.miss{color:var(--miss)}
+.fc-l{font-size:13.5px;color:#6B5A2E;margin-top:4px;overflow-wrap:anywhere}
+.fc-a{display:flex;border-top:1px solid var(--line)}
+.fc-a button{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:750;font-size:15.5px}
+.fc-off{color:var(--muted);border-right:1px solid var(--line)}
+.fc-ok{color:#fff;background:var(--ok)}
+.fc-ok:active{filter:brightness(.9)}
+/* ---------- карта цепочек ---------- */
+.cell.ob{border-color:var(--accent);box-shadow:0 0 0 2.5px rgba(39,68,126,.25)}
+.cell.ob .cs{color:var(--accent)}
 /* ---------- неделя ---------- */
 .wk-tools{display:flex;gap:8px;padding:0 12px 8px;flex:none;flex-wrap:wrap}
 .wd{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
@@ -306,7 +348,7 @@ input,textarea,select{font:inherit;color:inherit}
    в личный приватный репозиторий владельца (папка doska/).
    В коде нет и не должно быть ничьих задач, имён и дел. */
 const KEY = 'doska-v1', SYNC_KEY = 'doska-sync', TOKEN_KEY = 'doska-gh-token', GAME_TOKEN_KEY = 'puty-gh-token';
-const VERSION = 1, APP = 'doska', BUILD = '1.1', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
+const VERSION = 1, APP = 'doska', BUILD = '1.2', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
 const CUT = 5;   // сутки Доски идут с 5:00 до 5:00: час ночи — это ещё вчерашний вечер
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -386,11 +428,14 @@ const ICON = {
   grip: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
   rep: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
   repS: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.8" width="17" height="7.2" rx="2"/><rect x="3.5" y="13" width="17" height="7.2" rx="2"/></svg>',
+  chevR: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   checkXS: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4 4 9-9.5"/></svg>'
 };
 
 /* ================= Данные ================= */
-function defState() { return { v: VERSION, rev: 0, tasks: [], links: [], qorder: [], daily: [], settings: { repo: DEFAULT_REPO }, lastBackup: null }; }
+function defState() { return { v: VERSION, bv: 2, rev: 0, tasks: [], links: [], qorder: [], daily: [], settings: { repo: DEFAULT_REPO }, lastBackup: null }; }
 function fixTask(t) {
   t.id = String(t.id || uid());
   t.t = String(t.t == null ? '' : t.t).slice(0, 200);
@@ -403,6 +448,7 @@ function fixTask(t) {
     if (!isTime(t.from)) t.from = '10:00';
     if (!isTime(t.to) || dm(t.to) <= dm(t.from)) t.to = ofMin(dm(t.from) + 60);
   } else { t.from = null; t.to = null; }
+  t.board = t.st === 'done' ? null : (+t.board || null);   // когда вынесена на доску; null — только в Очереди
   return t;
 }
 /* задача на каждый день: done — отметки по дням ('2026-12-21': когда отметил); на доске и в цепочках её нет */
@@ -433,6 +479,7 @@ function migrate(s) {
   (Array.isArray(st.tasks) ? st.tasks : []).filter(t => t && typeof t === 'object').map(fixTask)
     .forEach(t => { if (!ids.has(t.id)) { ids.add(t.id); uniq.push(t); } });
   st.tasks = uniq;
+  if (s.bv !== 2) { st.tasks.forEach(t => { t.board = t.st === 'doing' ? Date.now() : null; }); st.bv = 2; }   // с 1.2 на доске только то, что делаешь сейчас
   const seen = new Set();
   st.links = (Array.isArray(st.links) ? st.links : []).filter(l => {
     if (!l || !ids.has(l.a) || !ids.has(l.b) || l.a === l.b) return false;
@@ -467,7 +514,7 @@ function load() {
     }
     if (!raw) return defState();
     const obj = JSON.parse(raw);
-    if (!obj || obj.v !== VERSION) NEEDS_SAVE = true;
+    if (!obj || obj.v !== VERSION || obj.bv !== 2) NEEDS_SAVE = true;
     const st = migrate(obj);
     MY_REV = +st.rev || 0;
     return st;
@@ -543,7 +590,10 @@ function groups(g) {
   const comps = new Map();
   S.tasks.forEach(t => { const r = find(t.id); if (!comps.has(r)) comps.set(r, []); comps.get(r).push(t); });
   const chains = [], singles = [];
-  for (const list of comps.values()) { if (list.length > 1) chains.push(list); else singles.push(list[0]); }
+  for (const list of comps.values()) {
+    if (!list.some(t => t.st !== 'done')) continue;   // всё сделано — это уже в «Сделано», не на карте
+    if (list.length > 1) chains.push(list); else singles.push(list[0]);
+  }
   const live = list => list.some(t => t.st !== 'done') ? 1 : 0;
   const first = list => Math.min(...list.map(t => t.created));
   chains.sort((a, b) => (live(b) - live(a)) || (first(a) - first(b)));
@@ -676,9 +726,12 @@ async function ghGetText(path) {
 function stateText() {
   return JSON.stringify({ app: APP, v: VERSION, saved: new Date().toISOString(), note: 'Доска задач: задачи, связи «что за чем», порядок очереди; daily — задачи на каждый день с отметками по дням. Читаемая сводка — board.md рядом.', state: S }, null, 1);
 }
-function queueList(g) {
+const onBoard = t => !!t.board && t.st !== 'done';
+function toBoard(t) { if (t.st === 'done') return; t.board = Date.now(); if (t.st === 'todo') t.st = 'doing'; }
+/* в Очереди — все несделанные задачи по твоему порядку */
+function queueAll() {
   const idx = new Map(S.qorder.map((id, i) => [id, i]));
-  return S.tasks.filter(t => avail(t, g)).sort((a, b) => {
+  return S.tasks.filter(t => t.st !== 'done').sort((a, b) => {
     const ia = idx.has(a.id), ib = idx.has(b.id);
     if (ia && ib) return idx.get(a.id) - idx.get(b.id);
     if (ia !== ib) return ia ? -1 : 1;
@@ -691,6 +744,8 @@ function boardMD() {
   const cnt = s => S.tasks.filter(t => t.st === s).length;
   let m = '# Доска · копия от ' + dayTime(now) + '\n\n';
   m += 'Задач: ' + S.tasks.length + ' · надо ' + cnt('todo') + ' · в работе ' + cnt('doing') + ' · жду ' + cnt('wait') + ' · готово ' + cnt('done') + '\n';
+  const nb = S.tasks.filter(onBoard).sort((a, b) => a.board - b.board);
+  if (nb.length) m += '\n## Сейчас на доске\n\n' + nb.map(t => '- ' + t.t + ' — ' + ST[t.st] + ' · на доске ' + dur(Math.round((now - t.board) / 60000)) + (t.cm ? ' · ' + t.cm : '') + '\n').join('');
   if (S.daily.length) {
     const dl = dSorted();
     m += '\n## Каждый день — сегодня сделано ' + dl.filter(d => d.done[td]).length + ' из ' + dl.length + '\n\n';
@@ -707,8 +762,9 @@ function boardMD() {
   }
   const miss = S.tasks.filter(t => missed(t, now) && t.day < mon);
   if (miss.length) m += '\n## Не сделано вовремя (раньше этой недели)\n\n' + miss.map(t => '- ' + dayShort(t.day) + ', ' + t.from + '–' + t.to + ' · ' + t.t + '\n').join('');
-  const q = queueList(g);
-  if (q.length) m += '\n## Очередь — что делать первым\n\n' + q.map((t, i) => (i + 1) + '. ' + t.t + ' — ' + ST[t.st] + ' · висит ' + dur(hangMin(t, now)) + (t.day ? ' · ' + planText(t) : '') + (t.cm ? ' · ' + t.cm : '') + '\n').join('');
+  const q = queueAll();
+  const after = t => g.P.get(t.id).map(p => g.T.get(p)).filter(p => p.st !== 'done').map(p => p.t);
+  if (q.length) m += '\n## Очередь — все задачи по порядку\n\n' + q.map((t, i) => (i + 1) + '. ' + t.t + ' — ' + (onBoard(t) ? 'на доске · ' : '') + ST[t.st] + (after(t).length ? ' · после: ' + after(t).join(', ') : '') + ' · висит ' + dur(hangMin(t, now)) + (t.day ? ' · ' + planText(t) : '') + (t.cm ? ' · ' + t.cm : '') + '\n').join('');
   const G = groups(g);
   if (G.chains.length) {
     m += '\n## Цепочки\n';
@@ -722,7 +778,8 @@ function boardMD() {
       });
     });
   }
-  if (G.singles.length) m += '\n## Отдельные задачи\n\n' + G.singles.map(t => '- ' + t.t + ' [' + ST[t.st] + ']' + (t.day ? ' · ' + planText(t) : '') + (t.cm ? ' — ' + t.cm : '') + '\n').join('');
+  const dn = S.tasks.filter(t => t.st === 'done').sort((a, b) => b.doneAt - a.doneAt);
+  if (dn.length) m += '\n## Сделано — последние ' + Math.min(20, dn.length) + ' из ' + dn.length + '\n\n' + dn.slice(0, 20).map(t => '- ' + dayTime(t.doneAt) + ' · ' + t.t + '\n').join('');
   return m;
 }
 let pushT = null, pushing = false;
@@ -793,6 +850,7 @@ function render() {
   else if (h === '#week') renderWeek();
   else if (h === '#month') renderMonth();
   else if (h === '#settings') renderSettings();
+  else if (h === '#map') renderMap();
   else renderBoard();
 }
 /* перерисовать тот же экран, не сбивая прокрутку */
@@ -844,12 +902,13 @@ function hideToast() { clearTimeout(toastT); $('#toast').hidden = true; }
 function navBar(on) {
   const g = gIndex(), td = todayKey();
   const dl = S.daily.filter(d => !d.done[td]).length;
-  const qn = S.tasks.filter(t => t.st !== 'wait' && avail(t, g)).length + dl;
+  const qn = S.tasks.filter(t => t.st !== 'wait' && !onBoard(t) && avail(t, g)).length + dl;
   const tn = S.tasks.filter(t => t.day === td && t.st !== 'done').length;
   const b = (k, ic, label, n) => '<button type="button" data-go="' + k + '" class="' + (on === k ? 'on' : '') + '">' + ic + '<span class="nl">' + label + '</span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + '</button>';
-  return '<nav class="nav">' + b('board', ICON.board, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('daily', ICON.rep, 'Ежедневно', dl) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
+  return '<nav class="nav">' + b('board', ICON.cards, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('daily', ICON.rep, 'Ежедневно', dl) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
 }
 function goTab(go) {
+  if (go === 'queue' && route() === '#map' && history.state && history.state.d > 1) { goBack(); return; }   // карту открыли из Очереди — просто назад
   if (go === 'board') {
     const d = history.state && history.state.d || 0;
     if (d > 0) history.go(-d); else { history.replaceState({ d: 0 }, '', '#board'); render(); }
@@ -861,7 +920,7 @@ function goTab(go) {
 function bindNav(on) {
   $$('.nav [data-go]').forEach(b => b.onclick = () => {
     const go = b.dataset.go;
-    if (go === on && !route().startsWith('#day/')) return;
+    if (go === on && route() === '#' + go) return;
     goTab(go);
   });
 }
@@ -885,21 +944,22 @@ let installEvt = null, FLASH = null, BSC = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (route() === '#board' && !sheetOpen) rerenderKeep(); });
 window.addEventListener('appinstalled', () => { installEvt = null; });
 function cellHTML(t, p, g, now) {
-  const av = avail(t, g), ms = missed(t, now);
+  const av = avail(t, g), ms = missed(t, now), ob = onBoard(t);
   const ch = t.st === 'done' ? 'за ' + dur(hangMin(t, now)) : dur(hangMin(t, now));
-  return '<div class="cell s-' + t.st + (av ? ' av' : '') + (ms ? ' miss' : '') + '" data-id="' + t.id + '" style="left:' + p.x + 'px;top:' + p.y + 'px" role="button" tabindex="0">' +
+  return '<div class="cell s-' + t.st + (av ? ' av' : '') + (ms ? ' miss' : '') + (ob ? ' ob' : '') + '" data-id="' + t.id + '" style="left:' + p.x + 'px;top:' + p.y + 'px" role="button" tabindex="0">' +
     '<div class="c-t">' + esc(t.t || 'Без названия') + '</div>' +
     (t.cm ? '<div class="c-cm">' + esc(t.cm) + '</div>' : '') +
-    '<div class="c-m"><span class="cs">' + ST[t.st] + '</span><span class="ch">' + ch + '</span></div>' +
+    '<div class="c-m"><span class="cs">' + (ob ? 'на доске' : ST[t.st]) + '</span><span class="ch">' + ch + '</span></div>' +
     (t.day ? '<div class="c-p' + (ms ? ' miss' : '') + '">' + (ms ? 'не сделано · ' + dayTiny(t.day) : dayTiny(t.day) + ' · ' + t.from + '–' + t.to) + '</div>' : '') +
     '</div>';
 }
-function renderBoard() {
+/* ================= Карта: все цепочки со стрелками ================= */
+function renderMap() {
   const g = gIndex(), now = Date.now(), L = layout(g);
-  const n = s => S.tasks.filter(t => t.st === s).length;
-  const sub = S.tasks.length ? nTasks(S.tasks.length) + (n('doing') ? ' · в работе ' + n('doing') : '') + (n('wait') ? ' · жду ' + n('wait') : '') + ' · готово ' + n('done') : 'Задачи и что за чем идёт';
+  const shown = S.tasks.filter(t => L.pos.has(t.id));
+  const sub = shown.length ? L.G.chains.length + ' ' + plural(L.G.chains.length, 'цепочка', 'цепочки', 'цепочек') + (L.G.singles.length ? ' · отдельно ' + L.G.singles.length : '') : 'Что за чем идёт';
   let cv = '';
-  if (S.tasks.length) {
+  if (shown.length) {
     let edges = '';
     for (const l of S.links) {
       const a = L.pos.get(l.a), b = L.pos.get(l.b); if (!a || !b) continue;
@@ -912,24 +972,22 @@ function renderBoard() {
       '<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.6)"/></marker>' +
       '<marker id="ahd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.25)"/></marker></defs>' + edges + '</svg>' +
       (L.soloX != null ? '<div class="solo-h" style="left:' + (L.soloX + 2) + 'px;top:' + PAD + 'px">Без цепочки</div>' : '') +
-      S.tasks.map(t => cellHTML(t, L.pos.get(t.id), g, now)).join('') + '</div>';
+      shown.map(t => cellHTML(t, L.pos.get(t.id), g, now)).join('') + '</div>';
   } else {
-    cv = '<div class="empty"><b>Пока пусто</b>Задача — это клетка. Стрелка ведёт к тому, что идёт следом.<br>Начни с первой задачи цепочки.' +
-      '<button type="button" class="btn pri" id="b-first">' + ICON.plus + ' Первая задача</button></div>';
+    cv = '<div class="empty"><b>' + (S.tasks.length ? 'Цепочек пока нет' : 'Пока пусто') + '</b>Задача — это клетка. Стрелка ведёт к тому, что идёт следом.<br>Цепочку делают в задаче: «Следующая задача».' +
+      '<button type="button" class="btn pri" id="b-first">' + ICON.plus + ' Новая задача</button></div>';
   }
-  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Доска</h1><div class="sub">' + sub + '</div></div>' +
-    '<button type="button" class="icon-btn" id="b-set" aria-label="Данные">' + ICON.gear + '<span class="dot"' + (tok() && SY.err ? '' : ' hidden') + '></span></button></div>' +
-    (installEvt ? '<div class="install"><span>Поставить Доску на главный экран</span><button type="button" class="btn pri" id="b-inst">Установить</button></div>' : '') +
+  app.innerHTML = '<div class="scr"><div class="top back"><button type="button" class="icon-btn" id="mp-back" aria-label="Назад">' + ICON.back + '</button>' +
+    '<div class="ttl"><h1>Карта</h1><div class="sub">' + sub + '</div></div></div>' +
     '<div class="board" id="board">' + cv + '</div>' +
-    (S.tasks.length ? '<button type="button" class="fab" id="b-add">' + ICON.plus + 'Задача</button>' : '') +
-    navBar('board') + '</div>';
+    (shown.length ? '<button type="button" class="fab" id="b-add">' + ICON.plus + 'Задача</button>' : '') +
+    navBar('queue') + '</div>';
   const bd = $('#board');
   if (BSC) { bd.scrollLeft = BSC.x; bd.scrollTop = BSC.y; }
   bd.addEventListener('scroll', () => { BSC = { x: bd.scrollLeft, y: bd.scrollTop }; }, { passive: true });
-  $('#b-set').onclick = () => nav('#settings');
-  if ($('#b-inst')) $('#b-inst').onclick = async () => { const e = installEvt; installEvt = null; try { e.prompt(); await e.userChoice; } catch (_) {} rerenderKeep(); };
-  if ($('#b-first')) $('#b-first').onclick = () => newTaskSheet({});
-  if ($('#b-add')) $('#b-add').onclick = () => newTaskSheet({});
+  $('#mp-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 1 }, '', '#queue'); render(); } };
+  if ($('#b-first')) $('#b-first').onclick = () => newTaskSheet({ map: true });
+  if ($('#b-add')) $('#b-add').onclick = () => newTaskSheet({ map: true });
   const cvEl = $('#cv');
   if (cvEl) cvEl.addEventListener('click', ev => { const c = ev.target.closest('.cell'); if (c) taskSheet(c.dataset.id); });
   if (FLASH && $('.cell[data-id="' + FLASH + '"]')) {
@@ -939,13 +997,61 @@ function renderBoard() {
     c.classList.add('flash');
   }
   FLASH = null;
+  bindNav('queue');
+}
+
+/* ================= Доска: то, что делаю сейчас ================= */
+function boardCard(t, g, now) {
+  const ms = missed(t, now);
+  const P = g.P.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done'), C = g.C.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done');
+  return '<div class="fc s-' + t.st + (ms ? ' miss' : '') + '" data-id="' + t.id + '">' +
+    '<button type="button" class="fc-b"><div class="fc-t">' + esc(t.t || 'Без названия') + '</div>' +
+    (t.cm ? '<div class="fc-cm">' + esc(t.cm) + '</div>' : '') +
+    '<div class="fc-m"><span class="cs">' + ST[t.st] + '</span> · на доске ' + dur(Math.max(0, Math.round((now - t.board) / 60000))) + ' · висит ' + dur(hangMin(t, now)) + '</div>' +
+    (t.day ? '<div class="fc-p' + (ms ? ' miss' : '') + '">' + (ms ? 'не сделано · ' + esc(dayShort(t.day)) + ', ' + t.from : esc(planText(t))) + '</div>' : '') +
+    (P.length ? '<div class="fc-l">ждёт: ' + P.map(x => '«' + esc(x.t) + '»').join(', ') + '</div>' : '') +
+    (C.length ? '<div class="fc-l">дальше: ' + C.map(x => '«' + esc(x.t) + '»').join(', ') + '</div>' : '') +
+    '</button><div class="fc-a"><button type="button" class="fc-off">' + ICON.x + 'Убрать</button><button type="button" class="fc-ok">' + ICON.checkS + 'Готово</button></div></div>';
+}
+function renderBoard() {
+  const g = gIndex(), now = Date.now();
+  const list = S.tasks.filter(onBoard).sort((a, b) => a.board - b.board);
+  const inQ = S.tasks.filter(t => t.st !== 'done' && !onBoard(t)).length;
+  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Доска</h1><div class="sub">' + (list.length ? 'Сейчас делаю: ' + list.length : 'То, что делаешь прямо сейчас') + '</div></div>' +
+    '<button type="button" class="icon-btn" id="b-set" aria-label="Данные">' + ICON.gear + '<span class="dot"' + (tok() && SY.err ? '' : ' hidden') + '></span></button></div>' +
+    (installEvt ? '<div class="install"><span>Поставить Доску на главный экран</span><button type="button" class="btn pri" id="b-inst">Установить</button></div>' : '') +
+    '<div class="body" id="fb-body" style="padding-bottom:96px">' +
+    (list.length ? list.map(t => boardCard(t, g, now)).join('') + '<p class="hint">Сделал — «Готово». Отложил — «Убрать»: задача останется в Очереди.</p>'
+      : '<div class="empty"><b>Доска пустая</b>Перенеси сюда из Очереди то, что делаешь прямо сейчас' + (inQ ? ': там ' + nTasks(inQ) : '') + '.' +
+        (inQ ? '<button type="button" class="btn pri" id="fb-q">' + ICON.queue + ' Открыть Очередь</button>' : '') +
+        '<button type="button" class="btn sec" id="fb-new">' + ICON.plus + ' Новая задача сразу сюда</button></div>') +
+    '</div>' + (list.length ? '<button type="button" class="fab" id="fb-add">' + ICON.plus + 'Задача</button>' : '') + navBar('board') + '</div>';
+  $('#b-set').onclick = () => nav('#settings');
+  if ($('#b-inst')) $('#b-inst').onclick = async () => { const e = installEvt; installEvt = null; try { e.prompt(); await e.userChoice; } catch (_) {} rerenderKeep(); };
+  if ($('#fb-q')) $('#fb-q').onclick = () => goTab('queue');
+  if ($('#fb-new')) $('#fb-new').onclick = () => newTaskSheet({ board: true });
+  if ($('#fb-add')) $('#fb-add').onclick = () => newTaskSheet({ board: true });
+  $('#fb-body').addEventListener('click', ev => {
+    const c = ev.target.closest('.fc'); if (!c) return;
+    const t = S.tasks.find(x => x.id === c.dataset.id); if (!t) return;
+    if (ev.target.closest('.fc-ok')) doneWithToast(t);
+    else if (ev.target.closest('.fc-off')) boardToggle(t);
+    else if (ev.target.closest('.fc-b')) taskSheet(t.id);
+  });
   bindNav('board');
+}
+/* на доску и обратно; «Убрать» не меняет состояние: начатая задача остаётся «в работе» */
+function boardToggle(t) {
+  const prevB = t.board, prevSt = t.st;
+  if (onBoard(t)) { t.board = null; save(); vib(10); rerenderKeep(); toast('Убрал с доски: ' + t.t + '. Она в Очереди', 'Вернуть', () => { t.board = prevB; t.st = prevSt; save(); rerenderKeep(); }); }
+  else { toBoard(t); save(); vib(12); rerenderKeep(); toast('На доске: ' + t.t, 'Вернуть', () => { t.board = prevB; t.st = prevSt; save(); rerenderKeep(); }); }
 }
 
 /* ================= Задача: шторка ================= */
 function setSt(t, st) {
   if (t.st === st) return;
   t.st = st; t.doneAt = st === 'done' ? Date.now() : null;
+  if (st === 'done') t.board = null;   // сделанная уходит с доски в «Сделано»
 }
 const hangLine = t => t.st === 'done'
   ? 'Готово ' + dayTime(t.doneAt) + ' · от создания до конца ' + dur(hangMin(t)) + ' · создана ' + dayTime(t.created)
@@ -972,7 +1078,7 @@ function bindWhen(root, obj, onChange) {
     $$('.w-q .chip', root).forEach(c => c.classList.toggle('on', c.dataset.q === 't' ? obj.day === td : c.dataset.q === 'm' ? obj.day === addDays(td, 1) : !obj.day));
     box.classList.toggle('off', !obj.day);
     n.classList.remove('bad');
-    n.textContent = !obj.day ? 'Без дня: задача только на доске и в очереди' :
+    n.textContent = !obj.day ? 'Без дня: задача только в Очереди' :
       dayTitle(obj.day) + ' · ' + dur(span(obj)[1] - span(obj)[0]) + (missed(obj) ? ' · время прошло, а задача не готова' : '');
     if (obj.day && missed(obj)) n.classList.add('bad');
   };
@@ -1036,10 +1142,14 @@ function taskSheet(id) {
   const seg = () => ['todo', 'doing', 'wait', 'done'].map(s => '<button type="button" data-s="' + s + '" class="' + (t.st === s ? 'on' : '') + '">' + STL[s] + '</button>').join('');
   const chip = (x, rm) => '<span class="lkc"><button type="button" class="lk-go" data-go="' + x.id + '">' + esc(x.t || 'Без названия') + '</button><button type="button" class="lk-x" data-rm="' + rm + '" aria-label="Убрать связь">' + ICON.x + '</button></span>';
   const P = g.P.get(id).map(x => g.T.get(x)), C = g.C.get(id).map(x => g.T.get(x));
+  const bdBtn = () => t.st === 'done' ? '' : onBoard(t)
+    ? '<button type="button" class="btn sec" id="ts-board">' + ICON.x + ' Убрать с доски</button>'
+    : '<button type="button" class="btn pri" id="ts-board">' + ICON.cards + ' На доску</button>';
   openSheet(
     '<label class="field"><span>Задача</span><input id="ts-t" class="big" value="' + esc(t.t) + '" maxlength="200" autocomplete="off" enterkeyhint="done"></label>' +
     '<label class="field"><span>Комментарий</span><input id="ts-cm" class="cm-in" value="' + esc(t.cm) + '" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Например: жду ответа"></label>' +
     '<div class="seg" id="ts-st">' + seg() + '</div>' +
+    '<div id="ts-bd">' + bdBtn() + '</div>' +
     '<div class="hang" id="ts-h">' + esc(hangLine(t)) + '</div>' +
     '<div class="sh-lab">Когда</div>' + whenHTML() +
     '<div class="sh-lab">Цепочка</div><div class="lk" id="ts-lk"><div class="lk-g">Перед ней</div>' +
@@ -1063,7 +1173,14 @@ function taskSheet(id) {
       $('#ts-st', sh).onclick = ev => {
         const b = ev.target.closest('[data-s]'); if (!b) return;
         setSt(t, b.dataset.s); save(); vib(10);
-        $('#ts-st', sh).innerHTML = seg(); $('#ts-h', sh).textContent = hangLine(t);
+        $('#ts-st', sh).innerHTML = seg(); $('#ts-h', sh).textContent = hangLine(t); $('#ts-bd', sh).innerHTML = bdBtn();
+      };
+      $('#ts-bd', sh).onclick = ev => {
+        if (!ev.target.closest('#ts-board')) return;
+        if (onBoard(t)) t.board = null; else toBoard(t);
+        save(); vib(10);
+        $('#ts-bd', sh).innerHTML = bdBtn(); $('#ts-st', sh).innerHTML = seg();
+        toast(onBoard(t) ? 'На доске: ' + t.t : 'Убрал с доски. Задача в Очереди');
       };
       bindWhen(sh, t, () => save());
       $('#ts-lk', sh).onclick = ev => {
@@ -1107,7 +1224,7 @@ function newTaskSheet(o) {
   const tmpD = { from: null, to: null, hint: o.from || null };   // время задачи на каждый день — по желанию
   const after = o.after ? S.tasks.find(t => t.id === o.after) : null;
   let kind = !after && o.kind === 'daily' ? 'daily' : 'once';
-  openSheet('<div class="sh-t">Новая задача</div>' + (after ? '<div class="sh-s">Идёт после «' + esc(after.t) + '»</div>' : '') +
+  openSheet('<div class="sh-t">' + (o.board ? 'Новая задача на доску' : 'Новая задача') + '</div>' + (after ? '<div class="sh-s">Идёт после «' + esc(after.t) + '»</div>' : '') +
     (after ? '' : '<div class="seg kind" id="nt-k"><button type="button" data-k="once">Один раз</button><button type="button" data-k="daily">' + ICON.repS + 'Каждый день</button></div>') +
     '<label class="field"><span>Что сделать</span><input id="nt-t" class="big" maxlength="200" autocomplete="off" enterkeyhint="next"></label>' +
     '<label class="field"><span>Комментарий — можно пусто</span><input id="nt-cm" class="cm-in" maxlength="300" autocomplete="off" enterkeyhint="done"></label>' +
@@ -1138,12 +1255,13 @@ function newTaskSheet(o) {
           return d;
         }
         const t = fixTask({ id: uid(), t: title, cm: cm.value.trim(), st: 'todo', created: Date.now(), day: tmp.day, from: tmp.from, to: tmp.to });
+        if (o.board) toBoard(t);
         S.tasks.push(t);
         if (after && S.tasks.includes(after)) S.links.push({ a: after.id, b: t.id });
-        save(); FLASH = t.id; vib(10);
+        save(); if (o.map || after) FLASH = t.id; vib(10);
         return t;
       };
-      $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast('Добавлена: ' + t.t + (kind === 'daily' ? ' — будет каждый день' : ''))); };
+      $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast(kind === 'daily' ? 'Добавлена: ' + t.t + ' — будет каждый день' : (onBoard(t) ? 'На доске: ' : 'Добавлена в Очередь: ') + t.t)); };
       $('#nt-more', sh).onclick = () => {
         const t = create(); if (!t) return;
         newTaskSheet({ after: t.id, day: tmp.day ? tmp.day : null });
@@ -1188,14 +1306,14 @@ function delTask(id) {
     toast('Удалена: ' + t.t, 'Вернуть', () => { const o = JSON.parse(snap); S.tasks = o.tasks.map(fixTask); S.links = o.links; S.qorder = o.qorder; save(); rerenderKeep(); });
   });
 }
-/* поставить задачу на день: новую или с доски */
+/* поставить задачу на день: новую или из Очереди */
 function addToDaySheet(day, from) {
   const g = gIndex();
   const free = S.tasks.filter(t => t.st !== 'done' && !t.day).sort((a, b) => (avail(b, g) - avail(a, g)) || a.created - b.created);
   openSheet('<div class="sh-t">' + esc(dayTitle(day)) + (from ? ', с ' + from : '') + '</div>' +
     '<button type="button" class="btn pri" id="ad-new">' + ICON.plus + ' Новая задача</button>' +
-    (free.length ? '<div class="sh-lab">Или взять с доски — задачи без дня</div><div id="ad-l">' + free.map(t => '<button type="button" class="pick" data-id="' + t.id + '"><span class="pk-t">' + esc(t.t || 'Без названия') + '</span><span class="pk-m' + (avail(t, g) ? ' av' : '') + '">' + (avail(t, g) ? 'можно делать' : 'ждёт: перед ней ещё не всё готово') + ' · ' + ST[t.st] + '</span></button>').join('') + '</div>'
-      : '<p class="muted" style="margin:14px 2px 4px">Все задачи с доски уже стоят в календаре или готовы.</p>'), sh => {
+    (free.length ? '<div class="sh-lab">Или взять из Очереди — задачи без дня</div><div id="ad-l">' + free.map(t => '<button type="button" class="pick" data-id="' + t.id + '"><span class="pk-t">' + esc(t.t || 'Без названия') + '</span><span class="pk-m' + (avail(t, g) ? ' av' : '') + '">' + (avail(t, g) ? 'можно делать' : 'ждёт: перед ней ещё не всё готово') + ' · ' + ST[t.st] + '</span></button>').join('') + '</div>'
+      : '<p class="muted" style="margin:14px 2px 4px">Все задачи из Очереди уже стоят в календаре или готовы.</p>'), sh => {
       $('#ad-new', sh).onclick = () => newTaskSheet({ day, from });
       if ($('#ad-l', sh)) $('#ad-l', sh).onclick = ev => {
         const b = ev.target.closest('.pick'); if (!b) return;
@@ -1223,41 +1341,64 @@ function freeSheet() {
 }
 
 /* ================= Очередь ================= */
-function metaLine(t, now) {
+function metaLine(t, now, g) {
   const parts = [];
+  if (onBoard(t)) parts.push('<span class="ob">на доске</span>');
+  const P = g ? g.P.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done') : [];
+  if (P.length) parts.push('<span class="af">после «' + esc(P[0].t) + '»' + (P.length > 1 ? ' и ещё ' + (P.length - 1) : '') + '</span>');
   if (t.st === 'doing') parts.push('<span class="d">в работе</span>');
   if (t.st === 'wait') parts.push('<span class="w">жду</span>');
   if (t.day) parts.push(missed(t, now) ? '<span class="m">не сделано · ' + dayShort(t.day) + ', ' + t.from + '</span>' : '<span class="p">' + esc(planText(t)) + '</span>');
   parts.push('висит ' + dur(hangMin(t, now)));
   return parts.join(' · ');
 }
-function qRow(t, now) {
-  return '<div class="qr s-' + t.st + (missed(t, now) ? ' miss' : '') + '" data-id="' + t.id + '">' +
+function qRow(t, now, g) {
+  const ob = onBoard(t);
+  return '<div class="qr s-' + t.st + (missed(t, now) ? ' miss' : '') + (ob ? ' ob' : '') + (avail(t, g) ? '' : ' qblk') + '" data-id="' + t.id + '">' +
     '<div class="hd" aria-label="Перетащить">' + ICON.grip + '</div>' +
     '<button type="button" class="qb"><div class="qt">' + esc(t.t || 'Без названия') + '</div>' + (t.cm ? '<div class="qc">' + esc(t.cm) + '</div>' : '') +
-    '<div class="qm">' + metaLine(t, now) + '</div></button>' +
+    '<div class="qm">' + metaLine(t, now, g) + '</div></button>' +
+    '<button type="button" class="qp' + (ob ? ' on' : '') + '" aria-label="' + (ob ? 'Убрать с доски' : 'На доску') + '">' + ICON.cards + (ob ? 'на доске' : 'на доску') + '</button>' +
     '<button type="button" class="qd" aria-label="Готово">' + ICON.check + '</button></div>';
 }
-const waitText = n => n === 1 ? '1 задача ждёт своей очереди в цепочке' : nTasks(n) + ' ждут своей очереди в цепочках';
+const dnRow = t => '<div class="dr2" data-id="' + t.id + '"><button type="button" class="dr2-b"><span class="dr2-t">' + esc(t.t || 'Без названия') + '</span><span class="dr2-m">сделано ' + dayTime(t.doneAt) + '</span></button>' +
+  '<button type="button" class="dr2-u" aria-label="Вернуть в Очередь">' + ICON.undo + '</button></div>';
+let SHOW_DONE = false;
 function renderQueue() {
-  const g = gIndex(), now = Date.now(), q = queueList(g), td = todayKey();
+  const g = gIndex(), now = Date.now(), q = queueAll(), td = todayKey();
   const doo = q.filter(t => t.st !== 'wait'), wt = q.filter(t => t.st === 'wait');
-  const blocked = S.tasks.filter(t => t.st !== 'done' && !avail(t, g)).length;
+  const done = S.tasks.filter(t => t.st === 'done').sort((a, b) => b.doneAt - a.doneAt), nb = q.filter(onBoard).length;
   const dAll = dSorted(), dl = dAll.filter(d => !d.done[td]);
   const dHTML = !dAll.length ? '' : dl.length
     ? '<div class="q-grp">Каждый день · осталось ' + dl.length + ' из ' + dAll.length + '</div><div class="dlist">' + dl.map(d => dRow(d, td)).join('') + '</div>'
     : '<button type="button" class="d-all" id="q-dall">' + ICON.checkS + 'Каждый день: всё сделано · ' + dAll.length + ' из ' + dAll.length + '</button>';
-  const sub = [dl.length ? 'каждый день: ' + dl.length : '', q.length ? doo.length + ' можно делать' + (wt.length ? ' · жду ' + wt.length : '') : ''].filter(Boolean).join(' · ') || 'Сейчас делать нечего';
-  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Очередь</h1><div class="sub">' + sub + '</div></div></div>' +
-    '<div class="body" id="q-body">' + dHTML +
-    (doo.length ? '<div class="q-grp">Делать</div><div class="ql" data-g="do">' + doo.map(t => qRow(t, now)).join('') + '</div>' : '') +
-    (wt.length ? '<div class="q-grp">Жду</div><div class="ql" data-g="wait">' + wt.map(t => qRow(t, now)).join('') + '</div>' : '') +
-    (q.length ? '<p class="hint">Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.<br>Здесь только то, что уже можно делать' + (blocked ? ': ещё ' + waitText(blocked) : '') + '.</p>'
-      : dAll.length ? (S.tasks.length ? '<p class="hint">Разовых задач, которые можно делать, сейчас нет' + (blocked ? ': ' + waitText(blocked) : '') + '.</p>' : '')
-      : '<div class="empty"><b>' + (S.tasks.length ? 'Всё, что можно, сделано' : 'Пока пусто') + '</b>' + (blocked ? waitText(blocked)[0].toUpperCase() + waitText(blocked).slice(1) + '.' : 'Сюда встают задачи, которые уже можно делать: всё, что перед ними, готово.') + '</div>') +
-    '</div>' + navBar('queue') + '</div>';
+  const sub = [dl.length ? 'каждый день: ' + dl.length : '', q.length ? nTasks(q.length) + (nb ? ' · на доске ' + nb : '') : ''].filter(Boolean).join(' · ') || (done.length ? 'Всё сделано' : 'Все задачи');
+  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Очередь</h1><div class="sub">' + sub + '</div></div>' +
+    '<button type="button" class="top-btn" id="q-map">' + ICON.board + 'Карта</button></div>' +
+    '<div class="body" id="q-body" style="padding-bottom:96px">' + dHTML +
+    (doo.length ? '<div class="q-grp">Задачи</div><div class="ql" data-g="do">' + doo.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
+    (wt.length ? '<div class="q-grp">Жду</div><div class="ql" data-g="wait">' + wt.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
+    (q.length ? '<p class="hint">«На доску» — то, что делаешь сейчас. ✓ — сделано.<br>Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.</p>'
+      : dAll.length || done.length ? ''
+      : '<div class="empty"><b>Пока пусто</b>Сюда попадают все задачи. Что делаешь прямо сейчас — переноси на Доску.<button type="button" class="btn pri" id="q-first">' + ICON.plus + ' Первая задача</button></div>') +
+    (done.length ? '<button type="button" class="dn-tg' + (SHOW_DONE ? ' open' : '') + '" id="q-dn">' + ICON.chevR + 'Сделано · ' + done.length + '</button>' +
+      (SHOW_DONE ? '<div class="dn-l">' + done.slice(0, 50).map(dnRow).join('') + (done.length > 50 ? '<p class="hint">Здесь последние 50.</p>' : '') + '</div>' : '') : '') +
+    '</div>' + (q.length || dAll.length || done.length ? '<button type="button" class="fab" id="q-add">' + ICON.plus + 'Задача</button>' : '') + navBar('queue') + '</div>';
+  $('#q-map').onclick = () => nav('#map');
+  if ($('#q-first')) $('#q-first').onclick = () => newTaskSheet({});
+  if ($('#q-add')) $('#q-add').onclick = () => newTaskSheet({});
   $('#q-body').addEventListener('click', ev => {
     if (ev.target.closest('#q-dall')) { goTab('daily'); return; }
+    if (ev.target.closest('#q-dn')) { SHOW_DONE = !SHOW_DONE; rerenderKeep(); return; }
+    const dr = ev.target.closest('.dr2');
+    if (dr) {
+      const t = S.tasks.find(x => x.id === dr.dataset.id); if (!t) return;
+      if (ev.target.closest('.dr2-u')) {
+        const at = t.doneAt; setSt(t, 'todo'); save(); vib(10); rerenderKeep();
+        toast('Вернул в Очередь: ' + t.t, 'Отмена', () => { t.st = 'done'; t.doneAt = at; t.board = null; save(); rerenderKeep(); });
+      } else taskSheet(t.id);
+      return;
+    }
     const row = ev.target.closest('.qr'); if (!row) return;
     if (row.dataset.did) {
       const d = S.daily.find(x => x.id === row.dataset.did); if (!d) return;
@@ -1266,6 +1407,7 @@ function renderQueue() {
     }
     const t = S.tasks.find(x => x.id === row.dataset.id); if (!t) return;
     if (ev.target.closest('.qd')) doneWithToast(t);
+    else if (ev.target.closest('.qp')) boardToggle(t);
     else if (ev.target.closest('.qb')) taskSheet(t.id);
   });
   $$('#q-body .ql').forEach(list => $$('.hd', list).forEach(h => h.addEventListener('pointerdown', e => startDrag(e, h, list))));
@@ -1273,11 +1415,11 @@ function renderQueue() {
 }
 function doneWithToast(t) {
   const g0 = gIndex(), before = new Set(S.tasks.filter(x => avail(x, g0)).map(x => x.id));
-  const prev = t.st, prevAt = t.doneAt;
+  const prev = t.st, prevAt = t.doneAt, prevB = t.board;
   setSt(t, 'done'); save(); vib(15);
   const g = gIndex(), opened = S.tasks.filter(x => avail(x, g) && !before.has(x.id));
   rerenderKeep();
-  toast('Готово: ' + t.t + (opened.length ? '. Дальше: ' + opened.map(x => x.t).join(', ') : ''), 'Вернуть', () => { t.st = prev; t.doneAt = prevAt; save(); rerenderKeep(); });
+  toast('Готово: ' + t.t + (opened.length ? '. Дальше: ' + opened.map(x => x.t).join(', ') : ''), 'Вернуть', () => { t.st = prev; t.doneAt = prevAt; t.board = prevB; save(); rerenderKeep(); });
 }
 /* перетаскивание строк очереди за ⋮⋮ */
 function startDrag(e, h, list) {
@@ -1698,7 +1840,7 @@ function renderSettings() {
     (canShareFiles() ? '<button type="button" class="btn sec" id="s-share">Отправить файл (Telegram, Диск…)</button>' : '') +
     '<button type="button" class="btn sec" id="s-load">Загрузить копию из файла</button></div>' +
     '<div class="card"><h2>Что внутри</h2><p class="muted" style="margin:0">' + nTasks(S.tasks.length) + ' · надо ' + n('todo') + ' · в работе ' + n('doing') + ' · жду ' + n('wait') + ' · готово ' + n('done') +
-    '<br>Связей «что за чем»: ' + S.links.length + ' · в календаре: ' + S.tasks.filter(t => t.day).length + '<br>Каждый день: ' + nTasks(S.daily.length) + '</p></div>' +
+    '<br>На доске: ' + S.tasks.filter(onBoard).length + ' · связей «что за чем»: ' + S.links.length + ' · в календаре: ' + S.tasks.filter(t => t.day).length + '<br>Каждый день: ' + nTasks(S.daily.length) + '</p></div>' +
     '<div class="card"><h2>О приложении</h2><p class="muted" style="margin:0">Доска задач · версия ' + BUILD + '. Работает и без интернета.<br>Сутки на Доске идут с 5:00 до 5:00: задача в час ночи — это ещё вечер своего дня.<br><span id="s-persist"></span></p></div>' +
     '</div></div>';
   $('#s-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 0 }, '', '#board'); render(); } };

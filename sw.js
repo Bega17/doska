@@ -1,6 +1,6 @@
 /* Доска задач: работа без интернета.
    Сначала сеть (чтобы обновления доходили сразу), при плохой связи через 3 секунды — сохранённая копия. */
-const CACHE = 'doska-v2';
+const CACHE = 'doska-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
