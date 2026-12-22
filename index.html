@@ -327,7 +327,7 @@ input,textarea,select{font:inherit;color:inherit}
    в личный приватный репозиторий владельца (папка doska/).
    В коде нет и не должно быть ничьих задач, имён и дел. */
 const KEY = 'doska-v1', SYNC_KEY = 'doska-sync', TOKEN_KEY = 'doska-gh-token', GAME_TOKEN_KEY = 'puty-gh-token';
-const VERSION = 1, APP = 'doska', BUILD = '1.3', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
+const VERSION = 1, APP = 'doska', BUILD = '1.4', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
 const CUT = 5;   // сутки Доски идут с 5:00 до 5:00: час ночи — это ещё вчерашний вечер
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -451,6 +451,14 @@ function dropCycles(st) {
   for (const l of st.links) { if (reach(l.b, l.a)) continue; ok.push(l); if (!C.has(l.a)) C.set(l.a, []); C.get(l.a).push(l.b); }
   st.links = ok;
 }
+/* на доске всегда вся цепочка: вынесена одна задача — вынесены и остальные несделанные, что связаны с ней стрелками */
+function spreadBoard(st) {
+  const par = new Map(st.tasks.map(t => [t.id, t.id])), at = new Map();
+  const find = x => { while (par.get(x) !== x) x = par.get(x); return x; };
+  st.links.forEach(l => { if (!par.has(l.a) || !par.has(l.b)) return; const a = find(l.a), b = find(l.b); if (a !== b) par.set(a, b); });
+  st.tasks.forEach(t => { if (t.board && t.st !== 'done') { const r = find(t.id); at.set(r, Math.min(at.get(r) || Infinity, t.board)); } });
+  st.tasks.forEach(t => { if (!t.board && t.st !== 'done') t.board = at.get(find(t.id)) || null; });
+}
 function migrate(s) {
   if (!s || typeof s !== 'object') return defState();
   const st = Object.assign(defState(), s);
@@ -471,6 +479,7 @@ function migrate(s) {
   if (!st.settings || typeof st.settings !== 'object') st.settings = {};
   if (!/^[\w.-]+\/[\w.-]+$/.test(st.settings.repo || '')) st.settings.repo = DEFAULT_REPO;
   st.v = VERSION;
+  spreadBoard(st);
   return st;
 }
 let NEEDS_SAVE = false;
@@ -516,6 +525,7 @@ function persist() {
   writeState();
 }
 function save(now) {
+  spreadBoard(S);
   clearTimeout(saveT);
   if (now) persist(); else saveT = setTimeout(persist, 120);
   SY.dirtyState = true; syncSave(); schedulePush();
@@ -553,7 +563,7 @@ function gIndex(list) {
   for (const t of tasks) { T.set(t.id, t); P.set(t.id, []); C.set(t.id, []); }
   const links = S.links.filter(l => T.has(l.a) && T.has(l.b));
   for (const l of links) { C.get(l.a).push(l.b); P.get(l.b).push(l.a); }
-  return { T, P, C, tasks, links, key: list ? (t => t.board || t.created) : (t => t.created) };
+  return { T, P, C, tasks, links, key: list ? (t => t.board || Infinity) : (t => t.created) };
 }
 /* задачу можно делать, когда всё, что стоит перед ней, готово */
 const avail = (t, g) => t.st !== 'done' && g.P.get(t.id).every(p => g.T.get(p).st === 'done');
@@ -716,7 +726,27 @@ function stateText() {
   return JSON.stringify({ app: APP, v: VERSION, saved: new Date().toISOString(), note: 'Доска задач: задачи, связи «что за чем», порядок очереди; daily — задачи на каждый день с отметками по дням. Читаемая сводка — board.md рядом.', state: S }, null, 1);
 }
 const onBoard = t => !!t.board && t.st !== 'done';
-function toBoard(t) { if (t.st !== 'done') t.board = Date.now(); }   // состояние не меняется: его ставишь сам
+/* вся цепочка задачи — всё, что связано с ней стрелками; у отдельной задачи она одна */
+function chainOf(t) {
+  const near = new Map(S.tasks.map(x => [x.id, []])), seen = new Set([t.id]), stack = [t.id];
+  S.links.forEach(l => { if (near.has(l.a) && near.has(l.b)) { near.get(l.a).push(l.b); near.get(l.b).push(l.a); } });
+  while (stack.length) for (const x of near.get(stack.pop()) || []) if (!seen.has(x)) { seen.add(x); stack.push(x); }
+  return S.tasks.filter(x => seen.has(x.id));
+}
+/* состояние не меняется: его ставишь сам; остальная цепочка подтянется в save() */
+function toBoard(t) { if (t.st !== 'done') t.board = Date.now(); }
+function offBoard(t) { chainOf(t).forEach(x => { x.board = null; }); }
+/* что рисуется на Доске: вынесенные задачи и сделанные шаги их цепочек */
+function boardShown() {
+  const ids = new Set();
+  S.tasks.forEach(t => { if (onBoard(t) && !ids.has(t.id)) chainOf(t).forEach(x => ids.add(x.id)); });
+  return S.tasks.filter(t => ids.has(t.id));
+}
+function boardText(t) {
+  const n = chainOf(t).length;
+  return onBoard(t) ? (n > 1 ? 'На доске вся цепочка: ' + nTasks(n) : 'На доске: ' + t.t)
+    : (n > 1 ? 'Убрал с доски всю цепочку. Она в Очереди' : 'Убрал с доски: ' + t.t + '. Она в Очереди');
+}
 /* в Очереди — все несделанные задачи по твоему порядку */
 function queueAll() {
   const idx = new Map(S.qorder.map((id, i) => [id, i]));
@@ -975,12 +1005,12 @@ function bindField(kind, L) {
   }
   FLASH = null;
 }
-/* Доска: клетки и стрелки, но только те задачи, которые вынес сюда из Очереди */
+/* Доска: клетки и стрелки, но только то, что вынес сюда из Очереди; цепочка видна целиком, сделанные шаги серые */
 function renderBoard() {
-  const now = Date.now(), list = S.tasks.filter(onBoard), n = st => list.filter(t => t.st === st).length;
+  const now = Date.now(), list = boardShown(), n = st => list.filter(t => t.st === st).length;
   const L = layout(gIndex(list), app.clientWidth || window.innerWidth);
   const inQ = S.tasks.filter(t => t.st !== 'done' && !onBoard(t)).length;
-  const sub = list.length ? nTasks(list.length) + (n('doing') ? ' · в работе ' + n('doing') : '') + (n('wait') ? ' · жду ' + n('wait') : '') : 'Нужное сейчас';
+  const sub = list.length ? nTasks(list.length) + (n('doing') ? ' · в работе ' + n('doing') : '') + (n('wait') ? ' · жду ' + n('wait') : '') + (n('done') ? ' · готово ' + n('done') : '') : 'Нужное сейчас';
   app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Доска</h1><div class="sub">' + sub + '</div></div>' +
     '<button type="button" class="icon-btn" id="b-set" aria-label="Данные">' + ICON.gear + '<span class="dot"' + (tok() && SY.err ? '' : ' hidden') + '></span></button></div>' +
     (installEvt ? '<div class="install"><span>Поставить Доску на главный экран</span><button type="button" class="btn pri" id="b-inst">Установить</button></div>' : '') +
@@ -999,10 +1029,10 @@ function renderBoard() {
 }
 /* на доску и обратно; задача при этом всегда остаётся в Очереди */
 function boardToggle(t) {
-  const prev = t.board, undo = () => { t.board = prev; save(); rerenderKeep(); };
-  if (onBoard(t)) t.board = null; else toBoard(t);
+  const was = new Map(S.tasks.map(x => [x.id, x.board]));
+  if (onBoard(t)) offBoard(t); else { toBoard(t); FLASH = t.id; }   // на Доске выбранная задача мигнёт
   save(); vib(12); rerenderKeep();
-  toast(onBoard(t) ? 'На доске: ' + t.t : 'Убрал с доски: ' + t.t + '. Она в Очереди', 'Вернуть', undo);
+  toast(boardText(t), 'Вернуть', () => { S.tasks.forEach(x => { if (was.has(x.id) && x.st !== 'done') x.board = was.get(x.id); }); save(); rerenderKeep(); });
 }
 
 /* ================= Карта: все цепочки со стрелками ================= */
@@ -1028,7 +1058,7 @@ function renderMap() {
 function setSt(t, st) {
   if (t.st === st) return;
   t.st = st; t.doneAt = st === 'done' ? Date.now() : null;
-  if (st === 'done') t.board = null;   // сделанная уходит с доски в «Сделано»
+  if (st === 'done') t.board = null;   // отдельная уходит с доски, шаг цепочки остаётся серым, пока цепочка не закончена
 }
 const hangLine = t => t.st === 'done'
   ? 'Готово ' + dayTime(t.doneAt) + ' · от создания до конца ' + dur(hangMin(t)) + ' · создана ' + dayTime(t.created)
@@ -1120,9 +1150,10 @@ function taskSheet(id) {
   const chip = (x, rm) => '<span class="lkc"><button type="button" class="lk-go" data-go="' + x.id + '">' + esc(x.t || 'Без названия') + '</button><button type="button" class="lk-x" data-rm="' + rm + '" aria-label="Убрать связь">' + ICON.x + '</button></span>';
   const P = g.P.get(id).map(x => g.T.get(x)), C = g.C.get(id).map(x => g.T.get(x));
   const fromBoard = route() === '#board' && onBoard(t);   // открыта с Доски: сделал или убрал — клетка сразу уходит
+  const many = P.length + C.length > 0;
   const bdBtn = () => t.st === 'done' ? '' : onBoard(t)
-    ? '<button type="button" class="btn sec" id="ts-board">' + ICON.x + ' Убрать с доски</button>'
-    : '<button type="button" class="btn pri" id="ts-board">' + ICON.board + ' На доску</button>';
+    ? '<button type="button" class="btn sec" id="ts-board">' + ICON.x + (many ? ' Убрать цепочку с доски' : ' Убрать с доски') + '</button>'
+    : '<button type="button" class="btn pri" id="ts-board">' + ICON.board + (many ? ' На доску всю цепочку' : ' На доску') + '</button>';
   openSheet(
     '<label class="field"><span>Задача</span><input id="ts-t" class="big" value="' + esc(t.t) + '" maxlength="200" autocomplete="off" enterkeyhint="done"></label>' +
     '<label class="field"><span>Комментарий</span><input id="ts-cm" class="cm-in" value="' + esc(t.cm) + '" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Например: жду ответа"></label>' +
@@ -1157,10 +1188,10 @@ function taskSheet(id) {
       $('#ts-bd', sh).onclick = ev => {
         if (!ev.target.closest('#ts-board')) return;
         if (fromBoard) { closeSheet().then(() => boardToggle(t)); return; }
-        if (onBoard(t)) t.board = null; else toBoard(t);
+        if (onBoard(t)) offBoard(t); else { toBoard(t); FLASH = t.id; }
         save(); vib(10);
         $('#ts-bd', sh).innerHTML = bdBtn();
-        toast(onBoard(t) ? 'На доске: ' + t.t : 'Убрал с доски. Задача в Очереди');
+        toast(boardText(t));
       };
       bindWhen(sh, t, () => save());
       $('#ts-lk', sh).onclick = ev => {
@@ -1238,7 +1269,7 @@ function newTaskSheet(o) {
         if (o.board) toBoard(t);
         S.tasks.push(t);
         if (after && S.tasks.includes(after)) S.links.push({ a: after.id, b: t.id });
-        save(); if (o.map || o.board) FLASH = t.id; vib(10);
+        save(); if (o.map || onBoard(t)) FLASH = t.id; vib(10);
         return t;
       };
       $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast(kind === 'daily' ? 'Добавлена: ' + t.t + ' — будет каждый день' : (onBoard(t) ? 'На доске: ' : 'Добавлена в Очередь: ') + t.t)); };
@@ -1357,7 +1388,7 @@ function renderQueue() {
     '<div class="body" id="q-body" style="padding-bottom:96px">' + dHTML +
     (doo.length ? '<div class="q-grp">Задачи</div><div class="ql" data-g="do">' + doo.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
     (wt.length ? '<div class="q-grp">Жду</div><div class="ql" data-g="wait">' + wt.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
-    (q.length ? '<p class="hint">«На доску» — то, что нужно сейчас. ✓ — сделано.<br>Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.</p>'
+    (q.length ? '<p class="hint">«На доску» — то, что нужно сейчас. Цепочка идёт целиком.<br>✓ — сделано. Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.</p>'
       : dAll.length || done.length ? ''
       : '<div class="empty"><b>Пока пусто</b>Сюда попадают все задачи. Что делаешь прямо сейчас — переноси на Доску.<button type="button" class="btn pri" id="q-first">' + ICON.plus + ' Первая задача</button></div>') +
     (done.length ? '<button type="button" class="dn-tg' + (SHOW_DONE ? ' open' : '') + '" id="q-dn">' + ICON.chevR + 'Сделано · ' + done.length + '</button>' +
@@ -1397,8 +1428,9 @@ function doneWithToast(t) {
   const prev = t.st, prevAt = t.doneAt, prevB = t.board;
   setSt(t, 'done'); save(); vib(15);
   const g = gIndex(), opened = S.tasks.filter(x => avail(x, g) && !before.has(x.id));
+  const chain = chainOf(t), over = chain.length > 1 && chain.every(x => x.st === 'done');
   rerenderKeep();
-  toast('Готово: ' + t.t + (opened.length ? '. Дальше: ' + opened.map(x => x.t).join(', ') : ''), 'Вернуть', () => { t.st = prev; t.doneAt = prevAt; t.board = prevB; save(); rerenderKeep(); });
+  toast('Готово: ' + t.t + (over ? '. Вся цепочка сделана!' : opened.length ? '. Дальше: ' + opened.map(x => x.t).join(', ') : ''), 'Вернуть', () => { t.st = prev; t.doneAt = prevAt; t.board = prevB; save(); rerenderKeep(); });
 }
 /* перетаскивание строк очереди за ⋮⋮ */
 function startDrag(e, h, list) {
