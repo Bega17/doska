@@ -66,7 +66,7 @@ input,textarea,select{font:inherit;color:inherit}
 .install .btn{width:auto;min-height:44px;margin:0;padding:0 14px}
 /* ---------- доска ---------- */
 .board{flex:1;overflow:auto;min-height:0;position:relative;background-color:var(--paper);border-top:1px solid var(--line);
-  background-image:radial-gradient(rgba(28,35,51,.11) 1px,transparent 1.3px);background-size:22px 22px;overscroll-behavior:contain}
+  background-image:radial-gradient(rgba(28,35,51,.11) 1px,transparent 1.3px);background-size:22px 22px;overscroll-behavior:contain;outline:none}
 .cv{position:relative}
 .cv svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .edge{fill:none;stroke:rgba(28,35,51,.55);stroke-width:1.8}
@@ -101,6 +101,7 @@ input,textarea,select{font:inherit;color:inherit}
 .empty{text-align:center;color:var(--muted);padding:44px 24px 10px;line-height:1.45}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
 .empty .btn{max-width:260px;margin:18px auto 0}
+.empty .btn + .btn{margin-top:10px}
 /* ---------- очередь ---------- */
 .q-grp{margin:14px 4px 6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .q-grp:first-child{margin-top:4px}
@@ -127,7 +128,6 @@ input,textarea,select{font:inherit;color:inherit}
 .qp svg{width:21px;height:21px}
 .qp.on{background:var(--accent);color:#fff}
 .qr.ob{border-color:#AEBEDF}
-.qm .ob{color:var(--accent);font-weight:750}
 .qm .af{color:#7A6127;font-weight:650}
 .qr.qblk .qt{color:#5A606C}
 .dn-tg{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;margin:18px 0 4px;padding:0 4px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left}
@@ -140,28 +140,7 @@ input,textarea,select{font:inherit;color:inherit}
 .dr2-u{width:52px;flex:none;display:grid;place-items:center;color:var(--accent)}
 .top-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:750;font-size:14.5px;flex:none}
 .top-btn svg{width:20px;height:20px}
-/* ---------- доска: то, что делаю сейчас ---------- */
-.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);position:relative}
-.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sc,var(--accent))}
-.fc.s-doing{--sc:var(--doing)}
-.fc.s-wait{--sc:var(--wait)}
-.fc.miss{border-color:var(--miss)}
-.fc-b{display:block;width:100%;text-align:left;padding:14px 14px 10px 20px}
-.fc-t{font-weight:720;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
-.fc-cm{color:var(--cm);font-size:15px;font-weight:620;margin-top:3px;overflow-wrap:anywhere}
-.fc-m{font-size:13.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-.fc-m .cs{font-weight:750}
-.fc.s-doing .cs{color:var(--doing)}
-.fc.s-wait .cs{color:var(--wait)}
-.fc-p{font-size:13.5px;color:var(--accent);font-weight:700;margin-top:4px}
-.fc-p.miss{color:var(--miss)}
-.fc-l{font-size:13.5px;color:#6B5A2E;margin-top:4px;overflow-wrap:anywhere}
-.fc-a{display:flex;border-top:1px solid var(--line)}
-.fc-a button{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:750;font-size:15.5px}
-.fc-off{color:var(--muted);border-right:1px solid var(--line)}
-.fc-ok{color:#fff;background:var(--ok)}
-.fc-ok:active{filter:brightness(.9)}
-/* ---------- карта цепочек ---------- */
+/* ---------- карта: что из цепочек сейчас на доске ---------- */
 .cell.ob{border-color:var(--accent);box-shadow:0 0 0 2.5px rgba(39,68,126,.25)}
 .cell.ob .cs{color:var(--accent)}
 /* ---------- неделя ---------- */
@@ -348,7 +327,7 @@ input,textarea,select{font:inherit;color:inherit}
    в личный приватный репозиторий владельца (папка doska/).
    В коде нет и не должно быть ничьих задач, имён и дел. */
 const KEY = 'doska-v1', SYNC_KEY = 'doska-sync', TOKEN_KEY = 'doska-gh-token', GAME_TOKEN_KEY = 'puty-gh-token';
-const VERSION = 1, APP = 'doska', BUILD = '1.2', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
+const VERSION = 1, APP = 'doska', BUILD = '1.3', DEFAULT_REPO = 'Bega17/put-maga-diary', DIR = 'doska/';
 const CUT = 5;   // сутки Доски идут с 5:00 до 5:00: час ночи — это ещё вчерашний вечер
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -428,7 +407,7 @@ const ICON = {
   grip: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
   rep: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
   repS: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/></svg>',
-  cards: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.8" width="17" height="7.2" rx="2"/><rect x="3.5" y="13" width="17" height="7.2" rx="2"/></svg>',
+  map: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.6L9 4.3l6 2.4 5.5-2.3v13L15 19.7l-6-2.4-5.5 2.3z"/><path d="M9 4.3v13M15 6.7v13"/></svg>',
   chevR: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   undo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   checkXS: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4 4 9-9.5"/></svg>'
@@ -568,11 +547,13 @@ window.addEventListener('pageshow', ev => { if (ev.persisted) freshen(); });
 window.addEventListener('storage', ev => { if (ev.key === REV_KEY || ev.key === KEY) freshen(); });
 
 /* ================= Граф задач ================= */
-function gIndex() {
-  const T = new Map(), P = new Map(), C = new Map();
-  for (const t of S.tasks) { T.set(t.id, t); P.set(t.id, []); C.set(t.id, []); }
-  for (const l of S.links) if (T.has(l.a) && T.has(l.b)) { C.get(l.a).push(l.b); P.get(l.b).push(l.a); }
-  return { T, P, C };
+/* list — только эти задачи и стрелки между ними (так рисуется Доска); без него — все задачи */
+function gIndex(list) {
+  const tasks = list || S.tasks, T = new Map(), P = new Map(), C = new Map();
+  for (const t of tasks) { T.set(t.id, t); P.set(t.id, []); C.set(t.id, []); }
+  const links = S.links.filter(l => T.has(l.a) && T.has(l.b));
+  for (const l of links) { C.get(l.a).push(l.b); P.get(l.b).push(l.a); }
+  return { T, P, C, tasks, links, key: list ? (t => t.board || t.created) : (t => t.created) };
 }
 /* задачу можно делать, когда всё, что стоит перед ней, готово */
 const avail = (t, g) => t.st !== 'done' && g.P.get(t.id).every(p => g.T.get(p).st === 'done');
@@ -585,19 +566,19 @@ function reaches(g, from, to) {
 function groups(g) {
   const par = new Map();
   const find = x => { while (par.get(x) !== x) { par.set(x, par.get(par.get(x))); x = par.get(x); } return x; };
-  S.tasks.forEach(t => par.set(t.id, t.id));
-  S.links.forEach(l => { const a = find(l.a), b = find(l.b); if (a !== b) par.set(a, b); });
+  g.tasks.forEach(t => par.set(t.id, t.id));
+  g.links.forEach(l => { const a = find(l.a), b = find(l.b); if (a !== b) par.set(a, b); });
   const comps = new Map();
-  S.tasks.forEach(t => { const r = find(t.id); if (!comps.has(r)) comps.set(r, []); comps.get(r).push(t); });
+  g.tasks.forEach(t => { const r = find(t.id); if (!comps.has(r)) comps.set(r, []); comps.get(r).push(t); });
   const chains = [], singles = [];
   for (const list of comps.values()) {
     if (!list.some(t => t.st !== 'done')) continue;   // всё сделано — это уже в «Сделано», не на карте
     if (list.length > 1) chains.push(list); else singles.push(list[0]);
   }
   const live = list => list.some(t => t.st !== 'done') ? 1 : 0;
-  const first = list => Math.min(...list.map(t => t.created));
+  const first = list => Math.min(...list.map(g.key));
   chains.sort((a, b) => (live(b) - live(a)) || (first(a) - first(b)));
-  singles.sort((a, b) => ((b.st !== 'done') - (a.st !== 'done')) || a.created - b.created);
+  singles.sort((a, b) => ((b.st !== 'done') - (a.st !== 'done')) || g.key(a) - g.key(b));
   const out = chains.map(list => {
     const ids = list.map(t => t.id), layer = new Map(), indeg = new Map(ids.map(id => [id, g.P.get(id).length]));
     const q = list.filter(t => !indeg.get(t.id)).sort((a, b) => a.created - b.created).map(t => t.id);
@@ -618,9 +599,15 @@ function groups(g) {
   return { chains: out, singles };
 }
 const CW = 160, CH = 100, GX = 16, GY = 36, CG = 30, PAD = 14, SOLO_TOP = 24;
-function layout(g) {
+function layout(g, W, cg = CG) {
   const G = groups(g), pos = new Map();
   let x0 = PAD, maxY = 0, soloX = null;
+  const cols = W && !G.chains.length ? Math.floor((W - 2 * PAD + 12) / (CW + 12)) : 1;
+  if (cols > 1) {   // цепочек на доске нет — клетки рядами по ширине экрана
+    const gap = Math.min(16, (W - 2 * PAD - cols * CW) / (cols - 1)), left = (W - cols * CW - (cols - 1) * gap) / 2;
+    G.singles.forEach((t, i) => pos.set(t.id, { x: left + (i % cols) * (CW + gap), y: PAD + Math.floor(i / cols) * (CH + gap) }));
+    return { pos, w: W, h: 2 * PAD + Math.ceil(G.singles.length / cols) * (CH + gap) - gap, soloX, G };
+  }
   for (const ch of G.chains) {
     const xs = new Map();
     ch.rows.forEach((row, L) => {
@@ -634,16 +621,18 @@ function layout(g) {
     });
     const vals = [...xs.values()], minX = Math.min(...vals), maxX = Math.max(...vals);
     for (const [id, x] of xs) pos.set(id, { x: x0 + x - minX, y: PAD + (ch.layer.get(id) || 0) * (CH + GY) });
-    x0 += maxX - minX + CW + CG;
+    x0 += maxX - minX + CW + cg;
     maxY = Math.max(maxY, PAD + ch.rows.length * (CH + GY) - GY);
   }
   if (G.singles.length) {
     soloX = x0;
     G.singles.forEach((t, i) => pos.set(t.id, { x: x0, y: PAD + SOLO_TOP + i * (CH + 12) }));
     maxY = Math.max(maxY, PAD + SOLO_TOP + G.singles.length * (CH + 12) - 12);
-    x0 += CW + CG;
+    x0 += CW + cg;
   }
-  return { pos, w: x0 - CG + PAD, h: maxY + PAD, soloX, G };
+  const w = x0 - cg + PAD, n = G.chains.length - (G.singles.length ? 0 : 1);   // n — промежутков между столбцами
+  if (W && w > W && n > 0 && cg === CG && CG - (w - W) / n >= 12) return layout(g, W, CG - (w - W) / n);   // чуть-чуть не влезло — столбцы ближе
+  return { pos, w, h: maxY + PAD, soloX, G };
 }
 
 /* ================= Каждый день: счёт ================= */
@@ -727,7 +716,7 @@ function stateText() {
   return JSON.stringify({ app: APP, v: VERSION, saved: new Date().toISOString(), note: 'Доска задач: задачи, связи «что за чем», порядок очереди; daily — задачи на каждый день с отметками по дням. Читаемая сводка — board.md рядом.', state: S }, null, 1);
 }
 const onBoard = t => !!t.board && t.st !== 'done';
-function toBoard(t) { if (t.st === 'done') return; t.board = Date.now(); if (t.st === 'todo') t.st = 'doing'; }
+function toBoard(t) { if (t.st !== 'done') t.board = Date.now(); }   // состояние не меняется: его ставишь сам
 /* в Очереди — все несделанные задачи по твоему порядку */
 function queueAll() {
   const idx = new Map(S.qorder.map((id, i) => [id, i]));
@@ -905,7 +894,7 @@ function navBar(on) {
   const qn = S.tasks.filter(t => t.st !== 'wait' && !onBoard(t) && avail(t, g)).length + dl;
   const tn = S.tasks.filter(t => t.day === td && t.st !== 'done').length;
   const b = (k, ic, label, n) => '<button type="button" data-go="' + k + '" class="' + (on === k ? 'on' : '') + '">' + ic + '<span class="nl">' + label + '</span>' + (n ? '<span class="bdg">' + n + '</span>' : '') + '</button>';
-  return '<nav class="nav">' + b('board', ICON.cards, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('daily', ICON.rep, 'Ежедневно', dl) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
+  return '<nav class="nav">' + b('board', ICON.board, 'Доска') + b('queue', ICON.queue, 'Очередь', qn) + b('daily', ICON.rep, 'Ежедневно', dl) + b('week', ICON.week, 'Неделя', tn) + b('month', ICON.month, 'Месяц') + '</nav>';
 }
 function goTab(go) {
   if (go === 'queue' && route() === '#map' && history.state && history.state.d > 1) { goBack(); return; }   // карту открыли из Очереди — просто назад
@@ -940,11 +929,12 @@ function swipeNav(el, onLeft, onRight) {
 }
 
 /* ================= Доска ================= */
-let installEvt = null, FLASH = null, BSC = null;
+let installEvt = null, FLASH = null;
+const FSC = { board: null, map: null };
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (route() === '#board' && !sheetOpen) rerenderKeep(); });
 window.addEventListener('appinstalled', () => { installEvt = null; });
-function cellHTML(t, p, g, now) {
-  const av = avail(t, g), ms = missed(t, now), ob = onBoard(t);
+function cellHTML(t, p, g, now, mark) {
+  const av = avail(t, g), ms = missed(t, now), ob = mark && onBoard(t);
   const ch = t.st === 'done' ? 'за ' + dur(hangMin(t, now)) : dur(hangMin(t, now));
   return '<div class="cell s-' + t.st + (av ? ' av' : '') + (ms ? ' miss' : '') + (ob ? ' ob' : '') + '" data-id="' + t.id + '" style="left:' + p.x + 'px;top:' + p.y + 'px" role="button" tabindex="0">' +
     '<div class="c-t">' + esc(t.t || 'Без названия') + '</div>' +
@@ -953,98 +943,85 @@ function cellHTML(t, p, g, now) {
     (t.day ? '<div class="c-p' + (ms ? ' miss' : '') + '">' + (ms ? 'не сделано · ' + dayTiny(t.day) : dayTiny(t.day) + ' · ' + t.from + '–' + t.to) + '</div>' : '') +
     '</div>';
 }
-/* ================= Карта: все цепочки со стрелками ================= */
-function renderMap() {
-  const g = gIndex(), now = Date.now(), L = layout(g);
-  const shown = S.tasks.filter(t => L.pos.has(t.id));
-  const sub = shown.length ? L.G.chains.length + ' ' + plural(L.G.chains.length, 'цепочка', 'цепочки', 'цепочек') + (L.G.singles.length ? ' · отдельно ' + L.G.singles.length : '') : 'Что за чем идёт';
-  let cv = '';
-  if (shown.length) {
-    let edges = '';
-    for (const l of S.links) {
-      const a = L.pos.get(l.a), b = L.pos.get(l.b); if (!a || !b) continue;
-      const x1 = a.x + CW / 2, y1 = a.y + CH, x2 = b.x + CW / 2, y2 = b.y - 4, my = (y1 + y2) / 2;
-      const dn = g.T.get(l.a).st === 'done';
-      edges += '<path class="edge' + (dn ? ' dn' : '') + '" marker-end="url(#' + (dn ? 'ahd' : 'ah') + ')" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ',' + x2 + ' ' + my + ',' + x2 + ' ' + y2 + '"/>';
-    }
-    cv = '<div class="cv" id="cv" style="width:' + L.w + 'px;height:' + (L.h + 96) + 'px">' +
-      '<svg width="' + L.w + '" height="' + (L.h + 96) + '"><defs>' +
-      '<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.6)"/></marker>' +
-      '<marker id="ahd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.25)"/></marker></defs>' + edges + '</svg>' +
-      (L.soloX != null ? '<div class="solo-h" style="left:' + (L.soloX + 2) + 'px;top:' + PAD + 'px">Без цепочки</div>' : '') +
-      shown.map(t => cellHTML(t, L.pos.get(t.id), g, now)).join('') + '</div>';
-  } else {
-    cv = '<div class="empty"><b>' + (S.tasks.length ? 'Цепочек пока нет' : 'Пока пусто') + '</b>Задача — это клетка. Стрелка ведёт к тому, что идёт следом.<br>Цепочку делают в задаче: «Следующая задача».' +
-      '<button type="button" class="btn pri" id="b-first">' + ICON.plus + ' Новая задача</button></div>';
+/* поле с клетками и стрелками — общее для Доски (вынесенные задачи) и Карты (все цепочки) */
+function fieldHTML(L, shown, g, now, mark) {
+  let edges = '';
+  for (const l of S.links) {
+    const a = L.pos.get(l.a), b = L.pos.get(l.b); if (!a || !b) continue;
+    const x1 = a.x + CW / 2, y1 = a.y + CH, x2 = b.x + CW / 2, y2 = b.y - 4, my = (y1 + y2) / 2;
+    const dn = g.T.get(l.a).st === 'done';
+    edges += '<path class="edge' + (dn ? ' dn' : '') + '" marker-end="url(#' + (dn ? 'ahd' : 'ah') + ')" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ',' + x2 + ' ' + my + ',' + x2 + ' ' + y2 + '"/>';
   }
-  app.innerHTML = '<div class="scr"><div class="top back"><button type="button" class="icon-btn" id="mp-back" aria-label="Назад">' + ICON.back + '</button>' +
-    '<div class="ttl"><h1>Карта</h1><div class="sub">' + sub + '</div></div></div>' +
-    '<div class="board" id="board">' + cv + '</div>' +
-    (shown.length ? '<button type="button" class="fab" id="b-add">' + ICON.plus + 'Задача</button>' : '') +
-    navBar('queue') + '</div>';
-  const bd = $('#board');
-  if (BSC) { bd.scrollLeft = BSC.x; bd.scrollTop = BSC.y; }
-  bd.addEventListener('scroll', () => { BSC = { x: bd.scrollLeft, y: bd.scrollTop }; }, { passive: true });
-  $('#mp-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 1 }, '', '#queue'); render(); } };
-  if ($('#b-first')) $('#b-first').onclick = () => newTaskSheet({ map: true });
-  if ($('#b-add')) $('#b-add').onclick = () => newTaskSheet({ map: true });
-  const cvEl = $('#cv');
-  if (cvEl) cvEl.addEventListener('click', ev => { const c = ev.target.closest('.cell'); if (c) taskSheet(c.dataset.id); });
-  if (FLASH && $('.cell[data-id="' + FLASH + '"]')) {
-    const c = $('.cell[data-id="' + FLASH + '"]'), p = L.pos.get(FLASH);
-    if (p.x < bd.scrollLeft || p.x + CW > bd.scrollLeft + bd.clientWidth) bd.scrollLeft = Math.max(0, p.x - 24);
-    if (p.y < bd.scrollTop || p.y + CH > bd.scrollTop + bd.clientHeight - 80) bd.scrollTop = Math.max(0, p.y - 40);
-    c.classList.add('flash');
+  return '<div class="cv" id="cv" style="width:' + L.w + 'px;height:' + (L.h + 96) + 'px">' +
+    '<svg width="' + L.w + '" height="' + (L.h + 96) + '"><defs>' +
+    '<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.6)"/></marker>' +
+    '<marker id="ahd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(28,35,51,.25)"/></marker></defs>' + edges + '</svg>' +
+    (L.soloX != null ? '<div class="solo-h" style="left:' + (L.soloX + 2) + 'px;top:' + PAD + 'px">Без цепочки</div>' : '') +
+    shown.map(t => cellHTML(t, L.pos.get(t.id), g, now, mark)).join('') + '</div>';
+}
+/* прокрутка поля (своя у Доски и у Карты), нажатие на клетку, вспышка новой клетки */
+function bindField(kind, L) {
+  const bd = $('#board'), c0 = FLASH && $('.cell[data-id="' + FLASH + '"]');
+  if (FSC[kind]) { bd.scrollLeft = FSC[kind].x; bd.scrollTop = FSC[kind].y; }
+  bd.addEventListener('scroll', () => { FSC[kind] = { x: bd.scrollLeft, y: bd.scrollTop }; }, { passive: true });
+  if ($('#cv')) $('#cv').addEventListener('click', ev => { const c = ev.target.closest('.cell'); if (c) taskSheet(c.dataset.id); });
+  if (c0) {
+    const p = L.pos.get(FLASH);
+    c0.classList.add('flash');
+    requestAnimationFrame(() => {   // после rerenderKeep: он возвращает прежнюю прокрутку
+      if (p.x < bd.scrollLeft || p.x + CW > bd.scrollLeft + bd.clientWidth) bd.scrollLeft = Math.max(0, p.x - 24);
+      if (p.y < bd.scrollTop || p.y + CH > bd.scrollTop + bd.clientHeight - 80) bd.scrollTop = Math.max(0, p.y - 40);
+    });
   }
   FLASH = null;
-  bindNav('queue');
 }
-
-/* ================= Доска: то, что делаю сейчас ================= */
-function boardCard(t, g, now) {
-  const ms = missed(t, now);
-  const P = g.P.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done'), C = g.C.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done');
-  return '<div class="fc s-' + t.st + (ms ? ' miss' : '') + '" data-id="' + t.id + '">' +
-    '<button type="button" class="fc-b"><div class="fc-t">' + esc(t.t || 'Без названия') + '</div>' +
-    (t.cm ? '<div class="fc-cm">' + esc(t.cm) + '</div>' : '') +
-    '<div class="fc-m"><span class="cs">' + ST[t.st] + '</span> · на доске ' + dur(Math.max(0, Math.round((now - t.board) / 60000))) + ' · висит ' + dur(hangMin(t, now)) + '</div>' +
-    (t.day ? '<div class="fc-p' + (ms ? ' miss' : '') + '">' + (ms ? 'не сделано · ' + esc(dayShort(t.day)) + ', ' + t.from : esc(planText(t))) + '</div>' : '') +
-    (P.length ? '<div class="fc-l">ждёт: ' + P.map(x => '«' + esc(x.t) + '»').join(', ') + '</div>' : '') +
-    (C.length ? '<div class="fc-l">дальше: ' + C.map(x => '«' + esc(x.t) + '»').join(', ') + '</div>' : '') +
-    '</button><div class="fc-a"><button type="button" class="fc-off">' + ICON.x + 'Убрать</button><button type="button" class="fc-ok">' + ICON.checkS + 'Готово</button></div></div>';
-}
+/* Доска: клетки и стрелки, но только те задачи, которые вынес сюда из Очереди */
 function renderBoard() {
-  const g = gIndex(), now = Date.now();
-  const list = S.tasks.filter(onBoard).sort((a, b) => a.board - b.board);
+  const now = Date.now(), list = S.tasks.filter(onBoard), n = st => list.filter(t => t.st === st).length;
+  const L = layout(gIndex(list), app.clientWidth || window.innerWidth);
   const inQ = S.tasks.filter(t => t.st !== 'done' && !onBoard(t)).length;
-  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Доска</h1><div class="sub">' + (list.length ? 'Сейчас делаю: ' + list.length : 'То, что делаешь прямо сейчас') + '</div></div>' +
+  const sub = list.length ? nTasks(list.length) + (n('doing') ? ' · в работе ' + n('doing') : '') + (n('wait') ? ' · жду ' + n('wait') : '') : 'Нужное сейчас';
+  app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Доска</h1><div class="sub">' + sub + '</div></div>' +
     '<button type="button" class="icon-btn" id="b-set" aria-label="Данные">' + ICON.gear + '<span class="dot"' + (tok() && SY.err ? '' : ' hidden') + '></span></button></div>' +
     (installEvt ? '<div class="install"><span>Поставить Доску на главный экран</span><button type="button" class="btn pri" id="b-inst">Установить</button></div>' : '') +
-    '<div class="body" id="fb-body" style="padding-bottom:96px">' +
-    (list.length ? list.map(t => boardCard(t, g, now)).join('') + '<p class="hint">Сделал — «Готово». Отложил — «Убрать»: задача останется в Очереди.</p>'
-      : '<div class="empty"><b>Доска пустая</b>Перенеси сюда из Очереди то, что делаешь прямо сейчас' + (inQ ? ': там ' + nTasks(inQ) : '') + '.' +
+    '<div class="board" id="board">' + (list.length ? fieldHTML(L, list, gIndex(), now, false)
+      : '<div class="empty"><b>Доска пустая</b>' + (inQ ? 'В Очереди ' + nTasks(inQ) + '. Нажми у нужных «на доску».' : 'Сюда выносят из Очереди задачи, которые нужны сейчас.') +
         (inQ ? '<button type="button" class="btn pri" id="fb-q">' + ICON.queue + ' Открыть Очередь</button>' : '') +
-        '<button type="button" class="btn sec" id="fb-new">' + ICON.plus + ' Новая задача сразу сюда</button></div>') +
-    '</div>' + (list.length ? '<button type="button" class="fab" id="fb-add">' + ICON.plus + 'Задача</button>' : '') + navBar('board') + '</div>';
+        '<button type="button" class="btn ' + (inQ ? 'sec' : 'pri') + '" id="fb-new">' + ICON.plus + ' Новая задача</button></div>') + '</div>' +
+    (list.length ? '<button type="button" class="fab" id="fb-add">' + ICON.plus + 'Задача</button>' : '') + navBar('board') + '</div>';
   $('#b-set').onclick = () => nav('#settings');
   if ($('#b-inst')) $('#b-inst').onclick = async () => { const e = installEvt; installEvt = null; try { e.prompt(); await e.userChoice; } catch (_) {} rerenderKeep(); };
   if ($('#fb-q')) $('#fb-q').onclick = () => goTab('queue');
   if ($('#fb-new')) $('#fb-new').onclick = () => newTaskSheet({ board: true });
   if ($('#fb-add')) $('#fb-add').onclick = () => newTaskSheet({ board: true });
-  $('#fb-body').addEventListener('click', ev => {
-    const c = ev.target.closest('.fc'); if (!c) return;
-    const t = S.tasks.find(x => x.id === c.dataset.id); if (!t) return;
-    if (ev.target.closest('.fc-ok')) doneWithToast(t);
-    else if (ev.target.closest('.fc-off')) boardToggle(t);
-    else if (ev.target.closest('.fc-b')) taskSheet(t.id);
-  });
+  bindField('board', L);
   bindNav('board');
 }
-/* на доску и обратно; «Убрать» не меняет состояние: начатая задача остаётся «в работе» */
+/* на доску и обратно; задача при этом всегда остаётся в Очереди */
 function boardToggle(t) {
-  const prevB = t.board, prevSt = t.st;
-  if (onBoard(t)) { t.board = null; save(); vib(10); rerenderKeep(); toast('Убрал с доски: ' + t.t + '. Она в Очереди', 'Вернуть', () => { t.board = prevB; t.st = prevSt; save(); rerenderKeep(); }); }
-  else { toBoard(t); save(); vib(12); rerenderKeep(); toast('На доске: ' + t.t, 'Вернуть', () => { t.board = prevB; t.st = prevSt; save(); rerenderKeep(); }); }
+  const prev = t.board, undo = () => { t.board = prev; save(); rerenderKeep(); };
+  if (onBoard(t)) t.board = null; else toBoard(t);
+  save(); vib(12); rerenderKeep();
+  toast(onBoard(t) ? 'На доске: ' + t.t : 'Убрал с доски: ' + t.t + '. Она в Очереди', 'Вернуть', undo);
+}
+
+/* ================= Карта: все цепочки со стрелками ================= */
+function renderMap() {
+  const g = gIndex(), now = Date.now(), L = layout(g);
+  const shown = S.tasks.filter(t => L.pos.has(t.id));
+  const sub = shown.length ? L.G.chains.length + ' ' + plural(L.G.chains.length, 'цепочка', 'цепочки', 'цепочек') + (L.G.singles.length ? ' · отдельно ' + L.G.singles.length : '') : 'Что за чем идёт';
+  app.innerHTML = '<div class="scr"><div class="top back"><button type="button" class="icon-btn" id="mp-back" aria-label="Назад">' + ICON.back + '</button>' +
+    '<div class="ttl"><h1>Карта</h1><div class="sub">' + sub + '</div></div></div>' +
+    '<div class="board" id="board">' + (shown.length ? fieldHTML(L, shown, g, now, true)
+      : '<div class="empty"><b>' + (S.tasks.length ? 'Цепочек пока нет' : 'Пока пусто') + '</b>Задача — это клетка. Стрелка ведёт к тому, что идёт следом.<br>Цепочку делают в задаче: «Следующая задача».' +
+        '<button type="button" class="btn pri" id="b-first">' + ICON.plus + ' Новая задача</button></div>') + '</div>' +
+    (shown.length ? '<button type="button" class="fab" id="b-add">' + ICON.plus + 'Задача</button>' : '') +
+    navBar('queue') + '</div>';
+  $('#mp-back').onclick = () => { if (history.state && history.state.d > 0) goBack(); else { history.replaceState({ d: 1 }, '', '#queue'); render(); } };
+  if ($('#b-first')) $('#b-first').onclick = () => newTaskSheet({ map: true });
+  if ($('#b-add')) $('#b-add').onclick = () => newTaskSheet({ map: true });
+  bindField('map', L);
+  bindNav('queue');
 }
 
 /* ================= Задача: шторка ================= */
@@ -1078,7 +1055,7 @@ function bindWhen(root, obj, onChange) {
     $$('.w-q .chip', root).forEach(c => c.classList.toggle('on', c.dataset.q === 't' ? obj.day === td : c.dataset.q === 'm' ? obj.day === addDays(td, 1) : !obj.day));
     box.classList.toggle('off', !obj.day);
     n.classList.remove('bad');
-    n.textContent = !obj.day ? 'Без дня: задача только в Очереди' :
+    n.textContent = !obj.day ? 'Без дня: в календаре её не будет' :
       dayTitle(obj.day) + ' · ' + dur(span(obj)[1] - span(obj)[0]) + (missed(obj) ? ' · время прошло, а задача не готова' : '');
     if (obj.day && missed(obj)) n.classList.add('bad');
   };
@@ -1142,9 +1119,10 @@ function taskSheet(id) {
   const seg = () => ['todo', 'doing', 'wait', 'done'].map(s => '<button type="button" data-s="' + s + '" class="' + (t.st === s ? 'on' : '') + '">' + STL[s] + '</button>').join('');
   const chip = (x, rm) => '<span class="lkc"><button type="button" class="lk-go" data-go="' + x.id + '">' + esc(x.t || 'Без названия') + '</button><button type="button" class="lk-x" data-rm="' + rm + '" aria-label="Убрать связь">' + ICON.x + '</button></span>';
   const P = g.P.get(id).map(x => g.T.get(x)), C = g.C.get(id).map(x => g.T.get(x));
+  const fromBoard = route() === '#board' && onBoard(t);   // открыта с Доски: сделал или убрал — клетка сразу уходит
   const bdBtn = () => t.st === 'done' ? '' : onBoard(t)
     ? '<button type="button" class="btn sec" id="ts-board">' + ICON.x + ' Убрать с доски</button>'
-    : '<button type="button" class="btn pri" id="ts-board">' + ICON.cards + ' На доску</button>';
+    : '<button type="button" class="btn pri" id="ts-board">' + ICON.board + ' На доску</button>';
   openSheet(
     '<label class="field"><span>Задача</span><input id="ts-t" class="big" value="' + esc(t.t) + '" maxlength="200" autocomplete="off" enterkeyhint="done"></label>' +
     '<label class="field"><span>Комментарий</span><input id="ts-cm" class="cm-in" value="' + esc(t.cm) + '" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Например: жду ответа"></label>' +
@@ -1172,14 +1150,16 @@ function taskSheet(id) {
       [ti, cm].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } }));
       $('#ts-st', sh).onclick = ev => {
         const b = ev.target.closest('[data-s]'); if (!b) return;
+        if (b.dataset.s === 'done' && t.st !== 'done' && fromBoard) { closeSheet().then(() => doneWithToast(t)); return; }
         setSt(t, b.dataset.s); save(); vib(10);
         $('#ts-st', sh).innerHTML = seg(); $('#ts-h', sh).textContent = hangLine(t); $('#ts-bd', sh).innerHTML = bdBtn();
       };
       $('#ts-bd', sh).onclick = ev => {
         if (!ev.target.closest('#ts-board')) return;
+        if (fromBoard) { closeSheet().then(() => boardToggle(t)); return; }
         if (onBoard(t)) t.board = null; else toBoard(t);
         save(); vib(10);
-        $('#ts-bd', sh).innerHTML = bdBtn(); $('#ts-st', sh).innerHTML = seg();
+        $('#ts-bd', sh).innerHTML = bdBtn();
         toast(onBoard(t) ? 'На доске: ' + t.t : 'Убрал с доски. Задача в Очереди');
       };
       bindWhen(sh, t, () => save());
@@ -1194,7 +1174,7 @@ function taskSheet(id) {
           toast('Связь убрана', 'Вернуть', () => { S.links = JSON.parse(snap); save(); if (sheetOpen) taskSheet(id); else rerenderKeep(); });
         }
       };
-      $('#ts-next', sh).onclick = () => { commit(); save(); newTaskSheet({ after: id }); };
+      $('#ts-next', sh).onclick = () => { commit(); save(); newTaskSheet({ after: id, board: fromBoard && onBoard(t), map: route() === '#map' }); };
       $('#ts-link', sh).onclick = () => { commit(); save(); linkSheet(id); };
       $('#ts-del', sh).onclick = () => delTask(id);
       if ($('#ts-rep', sh)) $('#ts-rep', sh).onclick = () => toDaily(id);
@@ -1258,13 +1238,13 @@ function newTaskSheet(o) {
         if (o.board) toBoard(t);
         S.tasks.push(t);
         if (after && S.tasks.includes(after)) S.links.push({ a: after.id, b: t.id });
-        save(); if (o.map || after) FLASH = t.id; vib(10);
+        save(); if (o.map || o.board) FLASH = t.id; vib(10);
         return t;
       };
       $('#nt-ok', sh).onclick = () => { const t = create(); if (!t) return; closeSheet().then(() => toast(kind === 'daily' ? 'Добавлена: ' + t.t + ' — будет каждый день' : (onBoard(t) ? 'На доске: ' : 'Добавлена в Очередь: ') + t.t)); };
       $('#nt-more', sh).onclick = () => {
         const t = create(); if (!t) return;
-        newTaskSheet({ after: t.id, day: tmp.day ? tmp.day : null });
+        newTaskSheet({ after: t.id, day: tmp.day ? tmp.day : null, board: o.board, map: o.map });
         toast('Добавлена: ' + t.t + '. Теперь следующая');
       };
     }, () => rerenderKeep());
@@ -1343,7 +1323,6 @@ function freeSheet() {
 /* ================= Очередь ================= */
 function metaLine(t, now, g) {
   const parts = [];
-  if (onBoard(t)) parts.push('<span class="ob">на доске</span>');
   const P = g ? g.P.get(t.id).map(x => g.T.get(x)).filter(x => x.st !== 'done') : [];
   if (P.length) parts.push('<span class="af">после «' + esc(P[0].t) + '»' + (P.length > 1 ? ' и ещё ' + (P.length - 1) : '') + '</span>');
   if (t.st === 'doing') parts.push('<span class="d">в работе</span>');
@@ -1358,7 +1337,7 @@ function qRow(t, now, g) {
     '<div class="hd" aria-label="Перетащить">' + ICON.grip + '</div>' +
     '<button type="button" class="qb"><div class="qt">' + esc(t.t || 'Без названия') + '</div>' + (t.cm ? '<div class="qc">' + esc(t.cm) + '</div>' : '') +
     '<div class="qm">' + metaLine(t, now, g) + '</div></button>' +
-    '<button type="button" class="qp' + (ob ? ' on' : '') + '" aria-label="' + (ob ? 'Убрать с доски' : 'На доску') + '">' + ICON.cards + (ob ? 'на доске' : 'на доску') + '</button>' +
+    '<button type="button" class="qp' + (ob ? ' on' : '') + '" aria-label="' + (ob ? 'Убрать с доски' : 'На доску') + '">' + ICON.board + (ob ? 'на доске' : 'на доску') + '</button>' +
     '<button type="button" class="qd" aria-label="Готово">' + ICON.check + '</button></div>';
 }
 const dnRow = t => '<div class="dr2" data-id="' + t.id + '"><button type="button" class="dr2-b"><span class="dr2-t">' + esc(t.t || 'Без названия') + '</span><span class="dr2-m">сделано ' + dayTime(t.doneAt) + '</span></button>' +
@@ -1374,11 +1353,11 @@ function renderQueue() {
     : '<button type="button" class="d-all" id="q-dall">' + ICON.checkS + 'Каждый день: всё сделано · ' + dAll.length + ' из ' + dAll.length + '</button>';
   const sub = [dl.length ? 'каждый день: ' + dl.length : '', q.length ? nTasks(q.length) + (nb ? ' · на доске ' + nb : '') : ''].filter(Boolean).join(' · ') || (done.length ? 'Всё сделано' : 'Все задачи');
   app.innerHTML = '<div class="scr"><div class="top"><div class="ttl"><h1>Очередь</h1><div class="sub">' + sub + '</div></div>' +
-    '<button type="button" class="top-btn" id="q-map">' + ICON.board + 'Карта</button></div>' +
+    '<button type="button" class="top-btn" id="q-map">' + ICON.map + 'Карта</button></div>' +
     '<div class="body" id="q-body" style="padding-bottom:96px">' + dHTML +
     (doo.length ? '<div class="q-grp">Задачи</div><div class="ql" data-g="do">' + doo.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
     (wt.length ? '<div class="q-grp">Жду</div><div class="ql" data-g="wait">' + wt.map(t => qRow(t, now, g)).join('') + '</div>' : '') +
-    (q.length ? '<p class="hint">«На доску» — то, что делаешь сейчас. ✓ — сделано.<br>Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.</p>'
+    (q.length ? '<p class="hint">«На доску» — то, что нужно сейчас. ✓ — сделано.<br>Зажми ' + ICON.grip + ' слева и тяни — так меняется порядок.</p>'
       : dAll.length || done.length ? ''
       : '<div class="empty"><b>Пока пусто</b>Сюда попадают все задачи. Что делаешь прямо сейчас — переноси на Доску.<button type="button" class="btn pri" id="q-first">' + ICON.plus + ' Первая задача</button></div>') +
     (done.length ? '<button type="button" class="dn-tg' + (SHOW_DONE ? ' open' : '') + '" id="q-dn">' + ICON.chevR + 'Сделано · ' + done.length + '</button>' +
